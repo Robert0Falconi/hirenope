@@ -15,6 +15,7 @@
     bottom: -2%; z-index: 1;"></div>
         </div>
     </div>
+    
 
     <!-- Messaggio iniziale -->
     <h1 class="text-center open-sans-bold red-hn mt-5">Seleziona due Paesi per ottenere
