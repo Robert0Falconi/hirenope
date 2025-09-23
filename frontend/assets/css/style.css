@@ -38,6 +38,12 @@
 }
 
 /* Font */
+.open-sans-thin {
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
 .open-sans-regular {
     font-family: "Open Sans", sans-serif;
     font-optical-sizing: auto;
@@ -109,6 +115,7 @@
     appearance: none;
     transition: color 0.3s ease, border-color 0.3s ease;
     position: relative;
+    cursor: pointer;
 }
 
 .select-wrapper {
@@ -216,6 +223,10 @@
     background: var(--hn-red) !important;
 }
 
+.btn-inactive::before {
+    background: var(--hn-red) !important;
+}
+
 ::before {
     background: var(--hn-red-accent) !important;
 }
@@ -229,4 +240,7 @@
     transform: translate(-35%, 35%) scale(0);
 }
 
+.btn-inactive{
+    opacity: 0.5;
+}
 /* Fine bottoni */
