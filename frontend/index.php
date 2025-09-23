@@ -13,16 +13,20 @@
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
     <link rel="stylesheet" href="/frontend/assets/css/style.css">
 
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <div class="bg-sky">
-        <div class="w-100 ">
+        <div class="w-100">
             <img src="/frontend/assets/img/HireNope_Logo.png" alt="HireNope Logo" class="logo">
         </div>
         <div class="container d-flex justify-content-center" style="min-height: 70vh;">
             <div class="row justify-content-center">
-                 <?php include __DIR__ . '/views/main.php'; ?>
+                <?php include __DIR__ . '/views/main.php'; ?>
             </div>
         </div>
     </div>
