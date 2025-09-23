@@ -1,0 +1,14 @@
+/* Background */
+.bg-hn {
+    background-color: #700404;
+}
+.bg-sky {
+    background-image: linear-gradient(#00aaff00 30%, #00abff 120%)
+}
+
+.logo {
+    display: block;
+    margin: 20px;
+    max-width: 200px;
+    height: auto;
+}
