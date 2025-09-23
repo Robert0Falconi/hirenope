@@ -59,7 +59,7 @@
 
         <!-- Messaggio di errore -->
         <div class="alert d-none open-sans-thin red-hn mb-0" id="errorMessage" role="alert">
-            <span class="open-sans-bold">AVVISO:</span> è necessario selezionare i due paesi per procedere al confronto.
+            <span class="open-sans-bold">AVVISO:</span> è necessario selezionare due paesi per procedere al confronto.
         </div>
 
 

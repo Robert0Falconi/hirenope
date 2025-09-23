@@ -18,6 +18,7 @@ function bottone_inattivo() {
 
 
 // Se <option value !="" disabled allora al bottone con classe wave-btn viene rimossa la classe btn-inactive e viene aggiunto il d-none alla classe alert
+abilita_bottone();
 
 abilita_bottone();
 
@@ -33,13 +34,26 @@ function abilita_bottone() {
 
     function checkSelections() {
         if (select1.value !== "" && select2.value !== "") {
-            button.classList.remove('btn-inactive'); // Rimuove la classe btn-inactive
+            button.classList.remove('btn-inactive'); 
             const errorMessage = document.getElementById('errorMessage');
             if (errorMessage) {
-                errorMessage.classList.add('d-none'); // Aggiunge la classe d-none per nascondere il messaggio
+                errorMessage.classList.add('d-none'); 
             }
         } else {
-            button.classList.add('btn-inactive'); // Aggiunge la classe btn-inactive
+            button.classList.add('btn-inactive'); 
+        }
+
+        // 👇 qui controllo anche l’uguaglianza
+        equalSelections();
+    }
+
+    function equalSelections() {
+        if (select1.value === select2.value && select1.value !== "") {
+            button.classList.add('btn-inactive');
+            const errorMessage = document.getElementById('errorMessage');
+            if (errorMessage) {
+                errorMessage.classList.remove('d-none');
+            }
         }
     }
 }
