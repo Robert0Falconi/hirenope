@@ -1,7 +1,39 @@
 #creazione classe periodo
 
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, create_engine, text
 from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+import pymysql
+
+# Creazione del motore SQLAlchemy
+engine = create_engine("mysql+pymysql://root:mysql-pwd@localhost:33060/small_library")
+
+# Creazione della sessione
+Session = sessionmaker(bind=engine)
+session = Session()
+
+# Test di connessione
+def test_connection():
+    # Eseguire una query semplice per testare la connessione
+    result = session.execute(text("SELECT VERSION()"))
+    version = result.fetchone()
+    print(f"Connesso a MySQL versione: {version[0]}")
+
+# Esempio di query al database
+def show_tables():
+    result = session.execute(text("SHOW TABLES"))
+    tables = result.fetchall()
+    print("Tabelle nel database:")
+    for table in tables:
+        print(f"- {table[0]}")
+
+# Funzione principale
+def main():
+    print("Connessione al database eurostat...")
+    test_connection()
+    print("\nElenco tabelle:")
+    show_tables()
+
 
 # Creazione della classe Base
 Base = declarative_base()
@@ -13,10 +45,10 @@ class Periodo(Base):
     __tablename__ = "periodo di tempo"
     
     id = Column(Integer, primary_key=True, autoincrement=True)
-    anno = Column(Integer, nullable=False)
-    mese = Column(Integer, nullable=False)
+    nome = Column(Integer, nullable=False, unique=True)
     
-    def __init__(self, anno, mese):
+    
+    def __init__(self, nome):
         """
         Costruttore della classe Periodo
         
@@ -24,45 +56,16 @@ class Periodo(Base):
             anno (str): l'anno interessato dall'utente
             mese (str): il mese interessato dall'utente
             """
-        self.anno = anno
-        self.mese = mese
+        self.nome = nome
 
     def __repr__(self):
         """
         Rappresentazione dettagliata dell'oggetto per debug
         """
-        return (f"<Periodo(id={self.id}, anno='{self.anno}', "
-                f"mese='{self.mese}')>")
+        return (f"<Periodo(id={self.id}, nome='{self.nome}')>")
     
-    def __str__(self):
-        """
-        Rappresentazione user-friendly dell'oggetto
-        """
-        return f"{self.anno - self.mese}"
     
-    def to_dict(self):
-        """
-        Converte l'oggetto Periodo in un dizionario
-        
-        Returns:
-            dict: Dizionario con tutti gli attributi del periodo
-        """
-        return {
-            'id': self.id,
-            'anno': self.anno,
-            'mese': self.mese,
-        }
-    def info_completa(self):
-        """
-        Restituisce una stringa con tutte le informazioni del periodo
-        
-        Returns:
-            str: Informazioni complete del periodo
-        """
-        infoPeriodo = f"Anno: {self.anno}\n"
-        infoPeriodo += f"Mese: {self.mese}\n"
-            
-        return infoPeriodo.strip()
+
 
     
       
