@@ -4,12 +4,8 @@
 let button, err1, err2;
 let select1, select2;
 let step2ListenersAttached = false;
-
-// mappa mesi per Date
 const mesiMap = {
-    "Gennaio": 0, "Febbraio": 1, "Marzo": 2, "Aprile": 3,
-    "Maggio": 4, "Giugno": 5, "Luglio": 6, "Agosto": 7,
-    "Settembre": 8, "Ottobre": 9, "Novembre": 10, "Dicembre": 11
+    "Gennaio": 0, "Febbraio": 1, "Marzo": 2
 };
 
 // -----------------------------
@@ -24,26 +20,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!button) return;
 
-    // stato iniziale
     button.classList.add('btn-inactive');
     err1?.classList.add('d-none');
     err2?.classList.add('d-none');
 
-    // step1: attach listener
     select1?.addEventListener('change', checkStep1);
     select2?.addEventListener('change', checkStep1);
 
-    // bottone click
     button.addEventListener('click', buttonClickHandler);
 });
 
 // -----------------------------
-// Controllo step1
+// STEP 1: controlli paesi
 // -----------------------------
 function checkStep1() {
     if (!isStepVisible(1)) return;
-    if (!select1 || !select2 || !button) return;
-
     const v1 = select1.value;
     const v2 = select2.value;
 
@@ -58,7 +49,7 @@ function checkStep1() {
 }
 
 // -----------------------------
-// Controllo step2
+// STEP 2: controlli periodo
 // -----------------------------
 function attachStep2Listeners() {
     if (step2ListenersAttached) return;
@@ -78,17 +69,11 @@ function attachStep2Listeners() {
 
 function checkStep2() {
     if (!isStepVisible(2)) return;
-    const meseStart = document.getElementById('mese_step2');
-    const annoStart = document.getElementById('anno_step2');
-    const meseEnd = document.getElementById('mese_start_step2');
-    const annoEnd = document.getElementById('anno_start_step2');
 
-    if (!meseStart || !annoStart || !meseEnd || !annoEnd) return button.classList.add('btn-inactive');
-
-    const ms = meseStart.value;
-    const ys = annoStart.value;
-    const me = meseEnd.value;
-    const ye = annoEnd.value;
+    const ms = document.getElementById('mese_step2')?.value;
+    const ys = document.getElementById('anno_step2')?.value;
+    const me = document.getElementById('mese_start_step2')?.value;
+    const ye = document.getElementById('anno_start_step2')?.value;
 
     if (!ms || !ys || !me || !ye) {
         button.classList.add('btn-inactive');
@@ -120,7 +105,7 @@ function buttonClickHandler(e) {
             return;
         }
         e.preventDefault();
-        gotoStep2();
+        gotoStep(2);
         return;
     }
 
@@ -132,38 +117,52 @@ function buttonClickHandler(e) {
             return;
         }
         e.preventDefault();
-        gotoStep3();
+        gotoStep(3);
         return;
     }
 }
 
 // -----------------------------
-// Navigazione step
+// Funzione unica per step e progress bar
 // -----------------------------
-function gotoStep2() {
-    document.querySelector('[data-step="1"]')?.classList.add('d-none');
-    const step2 = document.querySelector('[data-step="2"]');
-    if (step2) {
-        step2.classList.remove('d-none');
-        step2.classList.add('d-flex');
+function gotoStep(stepNum) {
+    // Nascondi tutti gli step
+    document.querySelectorAll('.step-content').forEach(el => el.classList.add('d-none'));
+
+    // Mostra solo lo step corrente
+    const step = document.querySelector(`[data-step="${stepNum}"]`);
+    if (step) step.classList.remove('d-none');
+
+    // Aggiorna numero step
+    const numeroStep = document.getElementById('numero_step');
+    if (numeroStep) numeroStep.textContent = stepNum;
+
+    // Aggiorna progress bar
+    const pallini = ['primo', 'centro', 'terzo'];
+    pallini.forEach((cls, index) => {
+        const el = document.querySelector(`.${cls}`);
+        if (!el) return;
+        if (index < stepNum) {
+            el.classList.add('bg-hn');
+            el.classList.remove('bg-white');
+        } else {
+            el.classList.add('bg-white');
+            el.classList.remove('bg-hn');
+        }
+    });
+
+    // Attacca listener step2 se necessario
+    if (stepNum === 2) {
+        attachStep2Listeners();
+        button.classList.add('btn-inactive');
     }
-    button.classList.add('btn-inactive');
+
+    // Step3: bottone attivo
+    if (stepNum === 3) button.classList.remove('btn-inactive');
+
+    // Nasconde alert
     err1?.classList.add('d-none');
     err2?.classList.add('d-none');
-
-    // progress bar
-    document.querySelector('.progress-bar .centro')?.classList.replace('bg-white', 'bg-hn');
-
-    attachStep2Listeners();
-}
-
-function gotoStep3() {
-    document.querySelector('[data-step="2"]')?.classList.add('d-none');
-    document.querySelector('[data-step="3"]')?.classList.remove('d-none');
-    err2?.classList.add('d-none');
-
-    // aggiorna progress bar terzo pallino (aggiungi classe .terzo al markup)
-    document.querySelector('.progress-bar .terzo')?.classList.replace('bg-white', 'bg-hn');
 }
 
 // -----------------------------

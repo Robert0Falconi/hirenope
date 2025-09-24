@@ -197,32 +197,40 @@ function buttonClickHandler(event) {
 // Navigazione dichiarata
 // -----------------------------
 function gotoStep2() {
-    var step1 = document.querySelector('[data-step="1"]');
-    var step2 = document.querySelector('[data-step="2"]');
-
-    if (step1) step1.classList.add('d-none');
+    document.querySelector('[data-step="1"]')?.classList.add('d-none');
+    const step2 = document.querySelector('[data-step="2"]');
     if (step2) {
-        // assicurati che venga mostrato come d-flex (se usi bootstrap)
         step2.classList.remove('d-none');
-        if (!step2.classList.contains('d-flex')) step2.classList.add('d-flex');
+        step2.classList.add('d-flex');
     }
+    button.classList.add('btn-inactive');
+    err1?.classList.add('d-none');
+    err2?.classList.add('d-none');
 
-    // quando entri in step2 il bottone deve essere disabilitato di default
-    if (button) button.classList.add('btn-inactive');
+    // Aggiorna numero step
+    const numeroStep = document.getElementById('numero_step');
+    if (numeroStep) numeroStep.textContent = "2";
 
-    if (err1) err1.classList.add('d-none');
-    if (err2) err2.classList.add('d-none');
+    // progress bar
+    document.querySelector('.progress-bar .centro')?.classList.replace('bg-white', 'bg-hn');
 
-    // aggiorna progress bar
-    var pallino = document.querySelector('.progress-bar .centro');
-    if (pallino) {
-        pallino.classList.add('bg-hn');
-        pallino.classList.remove('bg-white');
-    }
-
-    // attacca listener step2 (ricerca elementi dentro la funzione per essere robusti)
     attachStep2Listeners();
 }
+
+function gotoStep3() {
+    document.querySelector('[data-step="2"]')?.classList.add('d-none');
+    document.querySelector('[data-step="3"]')?.classList.remove('d-none');
+    err2?.classList.add('d-none');
+
+    // Aggiorna numero step
+    const numeroStep = document.getElementById('numero_step');
+    if (numeroStep) numeroStep.textContent = "3";
+
+    // Aggiorna pallini progress bar
+    document.querySelector('.progress-bar .centro')?.classList.replace('bg-white', 'bg-hn');
+    document.querySelector('.progress-bar .terzo')?.classList.replace('bg-white', 'bg-hn');
+}
+
 
 function gotoStep3() {
     var step2 = document.querySelector('[data-step="2"]');

@@ -1,17 +1,17 @@
 <div class="container-max-850px d-flex flex-column align-items-center justify-content-center">
     <!-- ProgressBar -->
     <div class="d-block mx-auto">
-        <p class="text-center open-sans-bold mb-4 pb-2 red-hn">Step 1 di 3</p>
+        <p class="text-center open-sans-bold mb-4 pb-2 red-hn">Step <span id="numero_step">1</span> di 3</p>
     </div>
     <div class="progress-bar-container mb-5">
         <div class="progress-bar position-relative overflow-visible">
 
             <!-- Primo pallino -->
-            <div class="position-absolute translate-middle-y bg-hn border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="left: -5px; z-index: 2;"></div>
+            <div class="primo position-absolute translate-middle-y bg-hn border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="left: -5px; z-index: 2;"></div>
             <!-- Secondo pallino -->
-            <div class="position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc centro" style="z-index: 2;"></div>
+            <div class="centro position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc centro" style="z-index: 2;"></div>
             <!-- Terzo pallino -->
-            <div class="position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="right: -5px; z-index: 2;"></div>
+            <div class="terzo position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="right: -5px; z-index: 2;"></div>
             <div class="progress-fill w-100 position-absolute" id="progressFill" style="
     bottom: -2%; z-index: 1;"></div>
         </div>
