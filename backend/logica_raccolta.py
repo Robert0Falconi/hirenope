@@ -1,17 +1,17 @@
 #file per la raccolta di dati da API
 import pandasdmx
 
-def get_data(geo, age, s_adj, unit, start, end):
+def get_data(geo, age, sex, start, end):
     # Crea un client per Eurostat
     estat = pandasdmx.Request('ESTAT')
 
     # Scarica dati filtrati (es: Italia, uomini, 15-74 anni)
     key = {
         'freq': 'M',
-        's_adj': s_adj,
+        's_adj': 'SA',
         'age': age, 
-        'unit': unit,
-        'sex': 'T',     
+        'unit': 'PC_ACT',
+        'sex': sex,     
         'geo': geo
     }
     params = {
@@ -26,5 +26,5 @@ def get_data(geo, age, s_adj, unit, start, end):
 
     df = data_response.to_pandas()
     return df
-df = get_data('IT', 'TOTAL', 'SA', 'PC_ACT', '2020-01', '2023-12')
+df = get_data()
 print(df)
