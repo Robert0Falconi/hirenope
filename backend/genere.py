@@ -29,7 +29,7 @@ def show_tables():
 
 # Funzione principale
 def main():
-    print("Connessione al database small_library...")
+    print("Connessione al database eurostat...")
     test_connection()
     print("\nElenco tabelle:")
     show_tables()
