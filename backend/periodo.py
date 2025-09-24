@@ -1,10 +1,7 @@
 #creazione classe periodo
 
-from sqlalchemy import Column, Integer
+from sqlalchemy import Column, Integer, String
 from sqlalchemy.ext.declarative import declarative_base
-
-
-
 
 
 # Creazione della classe Base
@@ -17,7 +14,7 @@ class Periodo(Base):
     __tablename__ = "periodo di tempo"
     
     id = Column(Integer, primary_key=True, autoincrement=True)
-    nome = Column(Integer, nullable=False, unique=True)
+    nome = Column(String, nullable=False, unique=True)
     
     
     def __init__(self, nome):
