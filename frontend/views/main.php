@@ -19,7 +19,7 @@
 
 
     <!-- Messaggio iniziale -->
-    <h1 class="text-center open-sans-bold red-hn mt-5">Seleziona due Paesi per ottenere
+    <h1 class="text-center open-sans-bold red-hn mt-md-5">Seleziona due Paesi per ottenere
         il <span class="red-hn-accent">tasso di disoccupazione</span> in %:</h1>
 </div>
 <div class="container">
