@@ -20,16 +20,16 @@
 
     <!-- JavaScript -->
     <script src="/frontend/assets/js/inactive-btn.js" defer></script>
-    
+
 </head>
 
 <body>
-    <div class="bg-sky">
+    <div class="bg-sky py-5">
         <div class="w-100">
             <img src="/frontend/assets/img/HireNope_Logo.png" alt="HireNope Logo" class="logo">
         </div>
         <div class="container d-flex justify-content-center" style="min-height: 70vh;">
-            <div class="row justify-content-center">
+            <div class="row justify-content-center position-relative">
                 <?php include __DIR__ . '/views/main.php'; ?>
             </div>
         </div>
