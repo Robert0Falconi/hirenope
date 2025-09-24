@@ -24,7 +24,7 @@
 </head>
 
 <body>
-    <div class="bg-sky py-5">
+    <div class="bg-sky py-3 py-md-5">
         <div class="w-100">
             <img src="/frontend/assets/img/HireNope_Logo.png" alt="HireNope Logo" class="logo">
         </div>
@@ -36,7 +36,7 @@
     </div>
     <footer>
         <div class="bg-hn w-100 p-4">
-            <p class="text-white text-center mb-0">©2025 | HireNope - Let’s check the unopportunity.</p>
+            <p class="text-white text-center mb-0 text-mobile-small">©2025 | HireNope - Let’s check the unopportunity.</p>
         </div>
     </footer>
     <!-- Bootstrap JavaScript Libraries -->
