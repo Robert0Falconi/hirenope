@@ -1,7 +1,8 @@
 # logica_raccolta.py
 import pandasdmx
-from input_utente import geo_input, age_input, sex_input, start_input, end_input
+import input_utente as indata
 
+#raccolta flusso di dati da Eurostat
 def get_data(geo, age, sex, start, end):
     estat = pandasdmx.Request('ESTAT')
     key = {
@@ -20,13 +21,6 @@ def get_data(geo, age, sex, start, end):
     df = data_response.to_pandas()
     return df
 
-# Input dall'utente
-geo = geo_input()
-age = age_input()
-sex = sex_input()
-start = start_input()
-end = end_input()
-
-# Raccolta dati
-df = get_data(geo, age, sex, start, end)
+#raccolta dati
+df = get_data(indata.geo_input(), indata.age_input(), indata.sex_input(), indata.start_input(), indata.end_input())
 print(df)
