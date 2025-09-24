@@ -20,6 +20,7 @@
 
     <!-- JavaScript -->
     <script src="/frontend/assets/js/inactive-btn.js" defer></script>
+    <script src="/frontend/assets/js/form.js" defer></script>
 
 </head>
 
