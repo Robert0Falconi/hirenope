@@ -1,4 +1,5 @@
 def geo_input():
+<<<<<<< HEAD
     geo = input("Inserisci il codice geografico (es. IT per Italia, FR per Francia): ")
     return geo.strip().upper()
 
@@ -17,3 +18,14 @@ def start_input():
 def end_input():
     end = input("Inserisci il periodo finale (formato AAAA-MM, es. 2023-12): ")
     return end.strip()
+=======
+    #inserimento dim 'geo' da interfaccia
+    return geo
+
+def age_input():
+    #inserimento dim 'age' da interfaccia
+    return age
+def sex_input():
+    #inserimento dim 'sex' da interfaccia
+    return sex
+>>>>>>> 7e60f3d713c0ed9bb9b5a2cd3b0dac1037bb3006
