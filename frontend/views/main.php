@@ -38,12 +38,14 @@
                 <!-- Paese A -->
                 <div class="mb-3 select-wrapper">
 
-                    <select class="form-select" id="country1" name="country1" required>
-                        <option value="" disabled selected>Paese A</option>
-                        <option value="Italy">Italy</option>
-                        <option value="Germany">Germany</option>
-                        <option value="France">France</option>
-                    </select>
+        <select class="form-select" id="country1" name="country1" required>
+            <option value="" disabled selected>Seleziona Paese</option>
+            <?php foreach ($countries as $code => $name): ?>
+                <option value="<?= $code ?>" <?= (isset($selectedCountry) && $selectedCountry === $code) ? 'selected' : '' ?>>
+                    <?= $name ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
                 </div>
             </div>
 

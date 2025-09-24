@@ -1,3 +1,33 @@
+<?php
+// Se usi un server locale con Python installato
+// oppure puoi adattare la funzione per chiamare direttamente un endpoint Python
+
+// Array dei paesi: codice => nome
+$countries = [
+    'IT' => 'Italy',
+    'DE' => 'Germany',
+    'FR' => 'France',
+    'ES' => 'Spain',
+    'NL' => 'Netherlands'
+];
+
+$data = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $selectedCountry = $_POST['country1'] ?? '';
+
+    if ($selectedCountry) {
+        // Chiama lo script Python passando il codice del paese
+        // Assicurati che python3 sia installato e pandasdmx sia disponibile
+        $command = escapeshellcmd("python3 get_data.py $selectedCountry");
+        $output = shell_exec($command);
+
+        // L'output può essere CSV o JSON generato dallo script Python
+        $data = json_decode($output, true);
+    }
+}
+?>
+
 <!doctype html>
 <html lang="it">
 
