@@ -31,7 +31,7 @@ class Periodo(Base):
         """
         Rappresentazione dettagliata dell'oggetto per debug
         """
-        return (f"<Periodo(id={self.id}, nome='{self.anno}', "
+        return (f"<Periodo(id={self.id}, anno='{self.anno}', "
                 f"mese='{self.mese}')>")
     
     def __str__(self):
@@ -39,6 +39,30 @@ class Periodo(Base):
         Rappresentazione user-friendly dell'oggetto
         """
         return f"{self.anno - self.mese}"
+    
+    def to_dict(self):
+        """
+        Converte l'oggetto Periodo in un dizionario
+        
+        Returns:
+            dict: Dizionario con tutti gli attributi del periodo
+        """
+        return {
+            'id': self.id,
+            'anno': self.anno,
+            'mese': self.mese,
+        }
+    def info_completa(self):
+        """
+        Restituisce una stringa con tutte le informazioni del periodo
+        
+        Returns:
+            str: Informazioni complete del periodo
+        """
+        infoPeriodo = f"Anno: {self.anno}\n"
+        infoPeriodo += f"Mese: {self.mese}\n"
+            
+        return infoPeriodo.strip()
 
     
       
