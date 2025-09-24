@@ -65,11 +65,11 @@ class Paese(Base):
         Returns:
             str: Informazioni complete del paese
         """
-        info = f"Nome: {self.nome}\n"
-        info += f"Popolazione: {self.popolazione}\n"
+        infoPaese = f"Nome: {self.nome}\n"
+        infoPaese += f"Popolazione: {self.popolazione}\n"
         
         if self.superficie:
-            info += f"Superficie: {self.superficie}\n"
+            infoPaese += f"Superficie: {self.superficie}\n"
             
-        return info.strip()
+        return infoPaese.strip()
     
