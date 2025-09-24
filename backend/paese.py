@@ -1,7 +1,39 @@
 #creazione classe Paese
 
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, create_engine, text
 from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+import pymysql
+
+# Creazione del motore SQLAlchemy
+engine = create_engine("mysql+pymysql://root:mysql-pwd@localhost:33060/small_library")
+
+# Creazione della sessione
+Session = sessionmaker(bind=engine)
+session = Session()
+
+# Test di connessione
+def test_connection():
+    # Eseguire una query semplice per testare la connessione
+    result = session.execute(text("SELECT VERSION()"))
+    version = result.fetchone()
+    print(f"Connesso a MySQL versione: {version[0]}")
+
+# Esempio di query al database
+def show_tables():
+    result = session.execute(text("SHOW TABLES"))
+    tables = result.fetchall()
+    print("Tabelle nel database:")
+    for table in tables:
+        print(f"- {table[0]}")
+
+# Funzione principale
+def main():
+    print("Connessione al database eurostat...")
+    test_connection()
+    print("\nElenco tabelle:")
+    show_tables()
+
 
 # Creazione della classe Base
 Base = declarative_base()
@@ -14,29 +46,23 @@ class Paese(Base):
     
     id = Column(Integer, primary_key=True, autoincrement=True)
     nome = Column(String(255), nullable=False)
-    popolazione = Column(String(255), nullable=False)
-    superficie = Column(Integer, nullable=True)
     
-    def __init__(self, nome, popolazione, superficie=None):
+    def __init__(self, nome):
         """
         Costruttore della classe Paese
         
         Args:
             nome (str): Nome del paese
-            popolazione (str): Popolazione del paese
-            superficie (int, optional): Superficie del paese
+            
         """
         self.nome = nome
-        self.popolazione = popolazione
-        self.superficie = superficie
         
     
     def __repr__(self):
         """
         Rappresentazione dettagliata dell'oggetto per debug
         """
-        return (f"<Paese(id={self.id}, nome='{self.nome}', "
-                f"popolazione='{self.popolazione}', superficie='{self.superficie}')>")
+        return (f"<Paese(id={self.id}, nome='{self.nome}')>")
     
     def __str__(self):
         """
@@ -54,8 +80,6 @@ class Paese(Base):
         return {
             'id': self.id,
             'nome': self.nome,
-            'popolazione': self.popolazione,
-            'superficie': self.superficie
         }
     
     def info_completa(self):
@@ -66,10 +90,7 @@ class Paese(Base):
             str: Informazioni complete del paese
         """
         infoPaese = f"Nome: {self.nome}\n"
-        infoPaese += f"Popolazione: {self.popolazione}\n"
         
-        if self.superficie:
-            infoPaese += f"Superficie: {self.superficie}\n"
             
         return infoPaese.strip()
     
