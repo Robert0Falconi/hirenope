@@ -1,4 +1,4 @@
-<div class="container d-flex flex-column align-items-center justify-content-center">
+<div class="container-max-850px d-flex flex-column align-items-center justify-content-center">
     <!-- ProgressBar -->
     <div class="d-block mx-auto">
         <p class="text-center open-sans-bold mb-4 pb-2 red-hn">Step 1 di 3</p>
@@ -19,15 +19,20 @@
 
 
     <!-- Messaggio iniziale -->
-    <h1 class="text-center open-sans-bold red-hn mt-md-5">Seleziona due Paesi per ottenere
+    <h1 class="h1 text-center open-sans-bold red-hn mt-md-5" id="messaggio_iniziale">Seleziona due Paesi per ottenere
         il <span class="red-hn-accent">tasso di disoccupazione</span> in %:</h1>
+
+    <!-- Messaggio step2 -->
+    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step2">In relazione a quale periodo vuoi il confronto tra <span class="red-hn-accent">Paese1</span> e <span class="red-hn-accent">Paese2?</span></h2>
+
+    <!-- Messaggio step3 -->
+    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step3">Vuoi applicare dei filtri per il confronto tra Italia <span class="red-hn-accent">Paese1</span> e <span class="red-hn-accent">Paese2?</span></h2>
+
 </div>
-<div class="container">
-
-
+<div class="container-max-850px">
     <form action="/get-unemployment-rate" method="POST" class="d-flex flex-column align-items-center">
 
-        <div class="row w-100 gx-4 mb-4">
+        <div class="row w-100 gx-4 mb-4 step-content active" data-step="1">
 
             <div class="col-12 col-md-6">
                 <!-- Paese A -->
@@ -47,7 +52,7 @@
                 <div class="mb-3 select-wrapper">
 
                     <select class="form-select" id="country2" name="country2" required>
-                        <option value="" disabled selected>Paese A</option>
+                        <option value="" disabled selected>Paese B</option>
                         <option value="Italy">Italy</option>
                         <option value="Germany">Germany</option>
                         <option value="France">France</option>
@@ -56,10 +61,80 @@
             </div>
         </div>
 
+        <div class="d-flex d-none w-100 gx-4 mb-4 step-content justify-content-center" data-step="2">
 
-        <!-- Messaggio di errore -->
+
+
+            <div class="d-flex align-items-end gap-3">
+
+                <div class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">A partire da</div>
+
+                <div class="select-wrapper">
+                    <select class="form-select" id="mese_step2" name="mese_step2" required>
+                        <option value="" disabled selected>Mese</option>
+                        <option value="Gennaio">Gennaio</option>
+                        <option value="Febbraio">Febbraio</option>
+                        <option value="Marzo">Marzo</option>
+                    </select>
+                </div>
+
+                <div class="select-wrapper">
+                    <select class="form-select" id="anno_step2" name="anno_step2" required>
+                        <option value="" disabled selected>Anno</option>
+                        <option value="2020">2020</option>
+                        <option value="2021">2021</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+
+                <p class="min-w-fit-content mb-0 red-hn open-sans-regular px-4">fino a</p>
+
+                <div class="select-wrapper">
+                    <select class="form-select" id="mese_start_step2" name="mese_start_step2" required>
+                        <option value="" disabled selected>Mese</option>
+                        <option value="Gennaio">Gennaio</option>
+                        <option value="Febbraio">Febbraio</option>
+                        <option value="Marzo">Marzo</option>
+                    </select>
+                </div>
+
+                <div class="select-wrapper">
+                    <select class="form-select" id="anno_start_step2" name="anno_start_step2" required>
+                        <option value="" disabled selected>Anno</option>
+                        <option value="2020">2020</option>
+                        <option value="2021">2021</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+        <div class="d-flex d-none w-100 gx-4 mb-4 step-content justify-content-center" data-step="3">
+
+
+
+            <div class="d-flex align-items-end gap-3">
+
+                <div class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">step 3</div>
+
+            </div>
+
+
+
+        </div>
+
+        <!-- Messaggio di errore Step1 -->
         <div class="alert d-none open-sans-thin red-hn mb-0" id="errorMessage" role="alert">
             <span class="open-sans-bold">AVVISO:</span> è necessario selezionare due paesi per procedere al confronto.
+        </div>
+
+        <!-- Messaggio di errore Step2 -->
+        <div class="alert d-none open-sans-thin red-hn mb-0" id="errorMessage2" role="alert">
+            <span class="open-sans-bold">AVVISO:</span> seleziona un periodo valido per procedere al confronto.
         </div>
 
 
@@ -68,6 +143,6 @@
 
 
 
-    </form>
 
+    </form>
 </div>
