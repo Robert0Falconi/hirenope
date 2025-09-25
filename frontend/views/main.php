@@ -36,6 +36,7 @@
 <div class="container-max-850px">
     <form action="/get-unemployment-rate" method="POST" class="d-flex flex-column align-items-center">
 
+        <!-- Step 1 -->
         <div class="row w-100 gx-4 mb-4 step-content active" data-step="1">
 
             <div class="col-12 col-md-6">
@@ -121,10 +122,8 @@
             </div>
         </div>
 
+        <!-- Step 2 -->
         <div class="d-flex d-none w-100 gx-4 mb-4 step-content justify-content-center px-3 px-md-0" data-step="2">
-
-
-
             <div class="row align-items-end gap-3 justify-content-space-between">
 
                 <div class="col-12 col-md-5 d-flex align-items-end gap-3">
@@ -173,24 +172,40 @@
 
                 </div>
             </div>
-
-
-
         </div>
 
-        <div class="d-flex d-none w-100 gx-4 mb-4 step-content justify-content-center" data-step="3">
-
-
-
-            <div class="d-flex align-items-end gap-3">
-
-                <div class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">step 3</div>
-
+        <!-- Step 3 -->
+        <div class="d-flex d-none flex-column w-100 gx-4 mb-4 step-content justify-content-center" data-step="3">
+            <div class="row container align-items-center">
+                <div class="col-12 col-md-3 mb-4 mb-md-0">
+                    <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center">Genere</div>
+                </div>
+                <div class="col-4 col-md-3">
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
+                </div>
+                <div class="col-4 col-md-3">
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
+                </div>
+                <div class="col-4 col-md-3">
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
+                </div>
             </div>
-
-
-
+            <div class="row container align-items-center mt-4">
+                <div class="col-12 col-md-3 my-4 my-md-0">
+                    <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center">Età (anni)</div>
+                </div>
+                <div class="col-4 col-md-3">
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
+                </div>
+                <div class="col-4 col-md-3">
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">meno&nbsp;di&nbsp;25</div>
+                </div>
+                <div class="col-4 col-md-3">
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">da&nbsp;25&nbsp;a&nbsp;74</div>
+                </div>
+            </div>
         </div>
+
 
         <!-- Messaggio di errore Step1 -->
         <div class="alert d-none open-sans-thin red-hn mb-0" id="errorMessage" role="alert">
@@ -205,9 +220,6 @@
 
         <!-- Avanti -->
         <a id="nextStepButton" class="btn-inactive btn wave-btn mt-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
-
-
-
 
     </form>
 </div>
