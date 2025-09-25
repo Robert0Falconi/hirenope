@@ -77,6 +77,9 @@
 .w-10px {
     width: 10px;
 }
+.w-20px {
+    width: 20px;
+}
 
 .w-30px {
     width: 30px;
@@ -109,6 +112,15 @@
     left: 50%;
     transform: translateX(-50%) translateY(-50%) !important;
 }
+.filtro-hn {
+    filter: invert(20%) sepia(100%) saturate(7500%) hue-rotate(40deg) brightness(63%) contrast(130%);
+}
+
+.btn:hover > .filtro-hn,
+.btn.active > .filtro-hn {
+    filter: invert(1);
+}
+
 
 
 /* Inizio Select */
@@ -208,6 +220,26 @@
 /* Fine ProgressBar */
 
 /* Inizio Bottoni */
+.option-btn1riga, .option-btn2riga,
+ .option-btn1riga:active, .option-btn2riga:active{
+    color: var(--hn-red);
+    border: 2px solid var(--hn-red) !important;
+}
+
+.option-btn1riga:active, .option-btn2riga:active{
+    background-color: var(--hn-red) !important;
+    color: white !important;
+}
+
+.option-btn1riga.active,
+.option-btn1riga:hover,
+.option-btn2riga.active,
+.option-btn2riga:hover {
+    background-color: var(--hn-red);
+    border: 2px solid var(--hn-red);
+    color: white;
+}
+
 .wave-btn {
     padding: 16px 24px;
     position: relative;
