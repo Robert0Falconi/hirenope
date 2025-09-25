@@ -172,3 +172,17 @@ function isStepVisible(stepNum) {
     const el = document.querySelector(`[data-step="${stepNum}"]`);
     return !!el && !el.classList.contains('d-none');
 }
+
+// Utility: restituisce il testo dell'opzione selezionata
+function getSelectedText(selectEl) {
+  if (!selectEl) return '';
+  const idx = selectEl.selectedIndex;
+  return (idx > -1 && selectEl.options[idx]) ? selectEl.options[idx].text.trim() : '';
+}
+
+// Utility: restituisce il testo dell'opzione selezionata
+function getSelectedText(selectEl) {
+  if (!selectEl) return '';
+  const idx = selectEl.selectedIndex;
+  return (idx > -1 && selectEl.options[idx]) ? selectEl.options[idx].text.trim() : '';
+}

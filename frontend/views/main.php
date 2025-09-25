@@ -23,10 +23,14 @@
         il <span class="red-hn-accent">tasso di disoccupazione</span> in %:</h1>
 
     <!-- Messaggio step2 -->
-    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step2">In relazione a quale periodo vuoi il confronto tra <span class="red-hn-accent">Paese1</span> e <span class="red-hn-accent">Paese2?</span></h2>
+    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step2">
+        In relazione a quale periodo vuoi il confronto tra
+        <span class="red-hn-accent paese1">Paese1</span> e
+        <span class="red-hn-accent paese2">Paese2</span>?
+    </h2>
 
     <!-- Messaggio step3 -->
-    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step3">Vuoi applicare dei filtri per il confronto tra Italia <span class="red-hn-accent">Paese1</span> e <span class="red-hn-accent">Paese2?</span></h2>
+    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step3">Vuoi applicare dei filtri per il confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Paese2</span>?</h2>
 
 </div>
 <div class="container-max-850px">
@@ -36,32 +40,82 @@
 
             <div class="col-12 col-md-6">
                 <!-- Paese A -->
-                <?php
-                $command = escapeshellcmd("/percorso/assoluto/venv/bin/python3 /percorso/assoluto/hirenope/backend/logica_raccolta.py");
-                $output = shell_exec($command);
-                $countries = json_decode($output, true);
-
-                $selectedCountry = $_POST['country1'] ?? '';
-                ?>
-                <select class="form-select" id="country1" name="country1" required>
-                    <option value="" disabled <?= ($selectedCountry === '') ? 'selected' : '' ?>>Seleziona Paese</option>
-                    <?php foreach ($countries as $code => $name): ?>
-                        <option value="<?= htmlspecialchars($code) ?>" <?= ($selectedCountry === $code) ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($name) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+                <div class="mb-3 select-wrapper">
+                    <select class="form-select" id="country1" name="country1" required>
+                        <option value="" disabled selected>Paese A</option>
+                        <option value="European Union">European Union</option>
+                        <option value="Euro area">Euro area</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Bulgaria">Bulgaria</option>
+                        <option value="Czechia">Czechia</option>
+                        <option value="Denmark">Denmark</option>
+                        <option value="Germany">Germany</option>
+                        <option value="Estonia">Estonia</option>
+                        <option value="Ireland">Ireland</option>
+                        <option value="Greece">Greece</option>
+                        <option value="Spain">Spain</option>
+                        <option value="France">France</option>
+                        <option value="Croatia">Croatia</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Cyprus">Cyprus</option>
+                        <option value="Latvia">Latvia</option>
+                        <option value="Lithuania">Lithuania</option>
+                        <option value="Luxembourg">Luxembourg</option>
+                        <option value="Hungary">Hungary</option>
+                        <option value="Malta">Malta</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Poland">Poland</option>
+                        <option value="Portugal"></option>
+                        <option value="Romania">Romania</option>
+                        <option value="Slovenia">Slovenia</option>
+                        <option value="Slovakia">Slovakia</option>
+                        <option value="Finland">Finland</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Iceland">Iceland</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Switzerland">Switzerland</option>
+                    </select>
+                </div>
             </div>
 
             <div class="col-12 col-md-6">
                 <!-- Paese B -->
                 <div class="mb-3 select-wrapper">
-
                     <select class="form-select" id="country2" name="country2" required>
                         <option value="" disabled selected>Paese B</option>
-                        <option value="Italy">Italy</option>
+                        <option value="European Union">European Union</option>
+                        <option value="Euro area">Euro area</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Bulgaria">Bulgaria</option>
+                        <option value="Czechia">Czechia</option>
+                        <option value="Denmark">Denmark</option>
                         <option value="Germany">Germany</option>
+                        <option value="Estonia">Estonia</option>
+                        <option value="Ireland">Ireland</option>
+                        <option value="Greece">Greece</option>
+                        <option value="Spain">Spain</option>
                         <option value="France">France</option>
+                        <option value="Croatia">Croatia</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Cyprus">Cyprus</option>
+                        <option value="Latvia">Latvia</option>
+                        <option value="Lithuania">Lithuania</option>
+                        <option value="Luxembourg">Luxembourg</option>
+                        <option value="Hungary">Hungary</option>
+                        <option value="Malta">Malta</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Poland">Poland</option>
+                        <option value="Portugal"></option>
+                        <option value="Romania">Romania</option>
+                        <option value="Slovenia">Slovenia</option>
+                        <option value="Slovakia">Slovakia</option>
+                        <option value="Finland">Finland</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Iceland">Iceland</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Switzerland">Switzerland</option>
                     </select>
                 </div>
             </div>
@@ -145,10 +199,67 @@
 
 
         <!-- Avanti -->
-        <a class="btn-inactive btn wave-btn mt-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
+        <a id="nextStepButton" class="btn-inactive btn wave-btn mt-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
 
 
 
 
     </form>
 </div>
+
+<!-- metti questo script in fondo al body o dentro DOMContentLoaded -->
+<script>
+// Utility: restituisce il testo dell'opzione selezionata
+function getSelectedText(selectEl) {
+  if (!selectEl) return '';
+  const idx = selectEl.selectedIndex;
+  return (idx > -1 && selectEl.options[idx]) ? selectEl.options[idx].text.trim() : '';
+}
+
+// Aggiorna gli span .paese1 e .paese2
+function updatePaesi() {
+  const sel1 = document.getElementById('country1');
+  const sel2 = document.getElementById('country2');
+  const messaggio = document.getElementById('messaggio_step3');
+
+  // se i select non esistono, esci silenziosamente
+  if (!sel1 || !sel2 || !messaggio) return false;
+
+  const text1 = getSelectedText(sel1);
+  const text2 = getSelectedText(sel2);
+
+  // aggiorna tutti gli span (in caso ce ne siano più di uno)
+  document.querySelectorAll('.paese1').forEach(el => el.textContent = text1);
+  document.querySelectorAll('.paese2').forEach(el => el.textContent = text2);
+
+  return true;
+}
+
+// hook: al click sul pulsante "Avanti"
+document.getElementById('nextStepButton')?.addEventListener('click', function (e) {
+  e.preventDefault(); // evita navigazione di default
+  const ok = updatePaesi();
+
+  if (!ok) {
+    // comportamento a scelta: mostra un messaggio di errore o evidenzia i select
+    // qui un esempio semplice:
+    if (!document.getElementById('country1').value) document.getElementById('country1').focus();
+    else if (!document.getElementById('country2').value) document.getElementById('country2').focus();
+    return;
+  }
+
+  // Se hai un sistema di wizard, qui puoi procedere allo step successivo.
+  // Es: apri la sezione successiva, rimuovi la classe active, ecc.
+  // Se non vuoi che il codice faccia altro, rimuovi o commenta la riga seguente.
+  // goToStep(3); // esempio: funzione tua che cambia step
+});
+
+// Aggiorna in tempo reale quando l'utente modifica i select (utile se passi di tab)
+['country1', 'country2'].forEach(id => {
+  const sel = document.getElementById(id);
+  if (sel) sel.addEventListener('change', updatePaesi);
+});
+
+// opzionale: prova ad aggiornare al caricamento della pagina (se i select sono pre-selezionati)
+document.addEventListener('DOMContentLoaded', updatePaesi);
+</script>

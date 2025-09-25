@@ -199,55 +199,47 @@ function buttonClickHandler(event) {
 function gotoStep2() {
     document.querySelector('[data-step="1"]')?.classList.add('d-none');
     const step2 = document.querySelector('[data-step="2"]');
-    if (step2) {
-        step2.classList.remove('d-none');
-        step2.classList.add('d-flex');
-    }
+    if (step2) step2.classList.remove('d-none');
+    
     button.classList.add('btn-inactive');
     err1?.classList.add('d-none');
     err2?.classList.add('d-none');
 
     // Aggiorna numero step
-    const numeroStep = document.getElementById('numero_step');
-    if (numeroStep) numeroStep.textContent = "2";
+    document.getElementById('numero_step').textContent = "2";
 
-    // progress bar
+    // Progress bar
     document.querySelector('.progress-bar .centro')?.classList.replace('bg-white', 'bg-hn');
 
+    // Attacca listener step2
     attachStep2Listeners();
+
+    // --- Mostra il messaggio dello step ---
+    document.getElementById('messaggio_iniziale')?.classList.add('d-none');
+    document.getElementById('messaggio_step2')?.classList.remove('d-none');
+    document.getElementById('messaggio_step3')?.classList.add('d-none');
 }
 
 function gotoStep3() {
     document.querySelector('[data-step="2"]')?.classList.add('d-none');
-    document.querySelector('[data-step="3"]')?.classList.remove('d-none');
+    const step3 = document.querySelector('[data-step="3"]');
+    if (step3) step3.classList.remove('d-none');
+
     err2?.classList.add('d-none');
 
     // Aggiorna numero step
-    const numeroStep = document.getElementById('numero_step');
-    if (numeroStep) numeroStep.textContent = "3";
+    document.getElementById('numero_step').textContent = "3";
 
-    // Aggiorna pallini progress bar
+    // Progress bar
     document.querySelector('.progress-bar .centro')?.classList.replace('bg-white', 'bg-hn');
     document.querySelector('.progress-bar .terzo')?.classList.replace('bg-white', 'bg-hn');
+
+    // --- Mostra il messaggio dello step ---
+    document.getElementById('messaggio_iniziale')?.classList.add('d-none');
+    document.getElementById('messaggio_step2')?.classList.add('d-none');
+    document.getElementById('messaggio_step3')?.classList.remove('d-none');
 }
 
-
-function gotoStep3() {
-    var step2 = document.querySelector('[data-step="2"]');
-    var step3 = document.querySelector('[data-step="3"]');
-
-    if (step2) step2.classList.add('d-none');
-    if (step3) step3.classList.remove('d-none');
-
-    if (err2) err2.classList.add('d-none');
-
-    // aggiorna progress bar (se vuoi colorare anche il terzo pallino fallo qui)
-    var pallino = document.querySelector('.progress-bar .centro');
-    if (pallino) {
-        pallino.classList.add('bg-hn');
-        pallino.classList.remove('bg-white');
-    }
-}
 
 // -----------------------------
 // Avvio
