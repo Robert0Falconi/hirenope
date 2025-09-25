@@ -36,17 +36,21 @@
 
             <div class="col-12 col-md-6">
                 <!-- Paese A -->
-                <div class="mb-3 select-wrapper">
+                <?php
+                $command = escapeshellcmd("/percorso/assoluto/venv/bin/python3 /percorso/assoluto/hirenope/backend/logica_raccolta.py");
+                $output = shell_exec($command);
+                $countries = json_decode($output, true);
 
-        <select class="form-select" id="country1" name="country1" required>
-            <option value="" disabled selected>Seleziona Paese</option>
-            <?php foreach ($countries as $code => $name): ?>
-                <option value="<?= $code ?>" <?= (isset($selectedCountry) && $selectedCountry === $code) ? 'selected' : '' ?>>
-                    <?= $name ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-                </div>
+                $selectedCountry = $_POST['country1'] ?? '';
+                ?>
+                <select class="form-select" id="country1" name="country1" required>
+                    <option value="" disabled <?= ($selectedCountry === '') ? 'selected' : '' ?>>Seleziona Paese</option>
+                    <?php foreach ($countries as $code => $name): ?>
+                        <option value="<?= htmlspecialchars($code) ?>" <?= ($selectedCountry === $code) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($name) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
             </div>
 
             <div class="col-12 col-md-6">

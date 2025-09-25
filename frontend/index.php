@@ -1,36 +1,12 @@
 <?php
-// Se usi un server locale con Python installato
-// oppure puoi adattare la funzione per chiamare direttamente un endpoint Python
+// Carica i dati prima di emettere qualsiasi HTML
+require_once __DIR__ . '/../backend/get_data.php';
 
-// Array dei paesi: codice => nome
-$countries = [
-    'IT' => 'Italy',
-    'DE' => 'Germany',
-    'FR' => 'France',
-    'ES' => 'Spain',
-    'NL' => 'Netherlands'
-];
-
-$data = null;
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $selectedCountry = $_POST['country1'] ?? '';
-
-    if ($selectedCountry) {
-        // Chiama lo script Python passando il codice del paese
-        // Assicurati che python3 sia installato e pandasdmx sia disponibile
-        $command = escapeshellcmd("python3 get_data.py $selectedCountry");
-        $output = shell_exec($command);
-
-        // L'output può essere CSV o JSON generato dallo script Python
-        $data = json_decode($output, true);
-    }
-}
+// inizializza sempre la variabile selected (evita warning)
+$selectedCountry = $_POST['country1'] ?? '';
 ?>
-
 <!doctype html>
 <html lang="it">
-
 <head>
     <title>HireNope</title>
     <meta charset="utf-8" />
@@ -51,6 +27,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- JavaScript -->
     <script src="/frontend/assets/js/inactive-btn.js" defer></script>
     <script src="/frontend/assets/js/form.js" defer></script>
+
+<?php
+// backend/get_data.php
+$command = escapeshellcmd("python3 /percorso/assoluto/backend/logica_raccolta.py");
+$output = shell_exec($command);
+$data = json_decode($output, true);
+
+// Ora $data è un array PHP con i dati provenienti da Eurostat
+print_r($data);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $selectedCountry = $_POST['country1'] ?? '';
+
+    if ($selectedCountry) {
+        // Chiama lo script Python passando il codice del paese
+        // Assicurati che python3 sia installato e pandasdmx sia disponibile
+        $command = escapeshellcmd("python3 get_data.py $selectedCountry");
+        $output = shell_exec($command);
+
+        // L'output può essere CSV o JSON generato dallo script Python
+        $data = json_decode($output, true);
+    }
+}
+?>
 
 </head>
 
