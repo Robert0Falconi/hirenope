@@ -121,52 +121,57 @@
             </div>
         </div>
 
-        <div class="d-flex d-none w-100 gx-4 mb-4 step-content justify-content-center" data-step="2">
+        <div class="d-flex d-none w-100 gx-4 mb-4 step-content justify-content-center px-3 px-md-0" data-step="2">
 
 
 
-            <div class="d-flex align-items-end gap-3">
+            <div class="row align-items-end gap-3 justify-content-space-between">
 
-                <div class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">A partire da</div>
+                <div class="col-12 col-md-5 d-flex align-items-end gap-3">
 
-                <div class="select-wrapper">
-                    <select class="form-select" id="mese_step2" name="mese_step2" required>
-                        <option value="" disabled selected>Mese</option>
-                        <option value="Gennaio">Gennaio</option>
-                        <option value="Febbraio">Febbraio</option>
-                        <option value="Marzo">Marzo</option>
-                    </select>
+                    <div class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">A partire da</div>
+
+                    <div class="select-wrapper">
+                        <select class="form-select" id="mese_step2" name="mese_step2" required="">
+                            <option value="" disabled="" selected="">Mese</option>
+                            <option value="Gennaio">Gennaio</option>
+                            <option value="Febbraio">Febbraio</option>
+                            <option value="Marzo">Marzo</option>
+                        </select>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select class="form-select" id="anno_step2" name="anno_step2" required="">
+                            <option value="" disabled="" selected="">Anno</option>
+                            <option value="2020">2020</option>
+                            <option value="2021">2021</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
                 </div>
+                <div class="col-12 col-md-5 d-flex align-items-end gap-3">
 
-                <div class="select-wrapper">
-                    <select class="form-select" id="anno_step2" name="anno_step2" required>
-                        <option value="" disabled selected>Anno</option>
-                        <option value="2020">2020</option>
-                        <option value="2021">2021</option>
-                        <option value="2022">2022</option>
-                    </select>
+                    <p class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">fino a</p>
+
+                    <div class="select-wrapper">
+                        <select class="form-select" id="mese_start_step2" name="mese_start_step2" required="">
+                            <option value="" disabled="" selected="">Mese</option>
+                            <option value="Gennaio">Gennaio</option>
+                            <option value="Febbraio">Febbraio</option>
+                            <option value="Marzo">Marzo</option>
+                        </select>
+                    </div>
+
+                    <div class="select-wrapper">
+                        <select class="form-select" id="anno_start_step2" name="anno_start_step2" required="">
+                            <option value="" disabled="" selected="">Anno</option>
+                            <option value="2020">2020</option>
+                            <option value="2021">2021</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+
                 </div>
-
-                <p class="min-w-fit-content mb-0 red-hn open-sans-regular px-4">fino a</p>
-
-                <div class="select-wrapper">
-                    <select class="form-select" id="mese_start_step2" name="mese_start_step2" required>
-                        <option value="" disabled selected>Mese</option>
-                        <option value="Gennaio">Gennaio</option>
-                        <option value="Febbraio">Febbraio</option>
-                        <option value="Marzo">Marzo</option>
-                    </select>
-                </div>
-
-                <div class="select-wrapper">
-                    <select class="form-select" id="anno_start_step2" name="anno_start_step2" required>
-                        <option value="" disabled selected>Anno</option>
-                        <option value="2020">2020</option>
-                        <option value="2021">2021</option>
-                        <option value="2022">2022</option>
-                    </select>
-                </div>
-
             </div>
 
 
