@@ -1,19 +1,21 @@
 <div class="container-max-850px d-flex flex-column align-items-center justify-content-center">
     <!-- ProgressBar -->
-    <div class="d-block mx-auto">
-        <p class="text-center open-sans-bold mb-4 pb-2 red-hn">Step <span id="numero_step">1</span> di 3</p>
-    </div>
-    <div class="progress-bar-container mb-5">
-        <div class="progress-bar position-relative overflow-visible">
+    <div id="stepIndicator">
+        <div class="d-block mx-auto">
+            <p class="text-center open-sans-bold mb-4 pb-2 red-hn">Step <span id="numero_step">1</span> di 3</p>
+        </div>
+        <div class="progress-bar-container mb-5">
+            <div class="progress-bar position-relative overflow-visible">
 
-            <!-- Primo pallino -->
-            <div class="primo position-absolute translate-middle-y bg-hn border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="left: -5px; z-index: 2;"></div>
-            <!-- Secondo pallino -->
-            <div class="centro position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc centro" style="z-index: 2;"></div>
-            <!-- Terzo pallino -->
-            <div class="terzo position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="right: -5px; z-index: 2;"></div>
-            <div class="progress-fill w-100 position-absolute" id="progressFill" style="
+                <!-- Primo pallino -->
+                <div class="primo position-absolute translate-middle-y bg-hn border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="left: -5px; z-index: 2;"></div>
+                <!-- Secondo pallino -->
+                <div class="centro position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc centro" style="z-index: 2;"></div>
+                <!-- Terzo pallino -->
+                <div class="terzo position-absolute translate-middle-y bg-white border-red-hn rounded-5 w-30px h-30px bottom-50perc" style="right: -5px; z-index: 2;"></div>
+                <div class="progress-fill w-100 position-absolute" id="progressFill" style="
     bottom: -2%; z-index: 1;"></div>
+            </div>
         </div>
     </div>
 
@@ -31,6 +33,29 @@
 
     <!-- Messaggio step3 -->
     <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step3">Vuoi applicare dei filtri per il confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Paese2</span>?</h2>
+
+    <!-- Messaggio step4 -->
+    <div class="w-100 d-none" id="messaggio_step4">
+        <p class="h1 text-center open-sans-bold red-hn">Ecco i risultati del confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Unione Europea</span>.</p>
+        <p class="h4 text-center open-sans-bold red-hn my-5">i cittadini disoccupati nel periodo compreso tra 01/2024 e 01/2025 non li abbiamo. Abbiate fede.</p>
+
+
+        <div class="row">
+            <div class="col-6 border-end-hn">
+                <p class="red-hn h3 text-center open-sans-bold"><span class="red-hn-accent display-1 open-sans-bold me-2">12</span><span class="h1 open-sans-bold">%</span> in <span class="paese1">Paese1</span></p>
+            </div>
+
+            <div class="col-6">
+                <p class="red-hn h3 text-center open-sans-bold">
+                    <span class="red-hn-accent display-1 open-sans-bold me-2">9</span>
+                    <span class="h1 open-sans-bold">%</span> in <span class="paese2">Paese2</span></p>
+            </div>
+        </div>
+
+        <p class="h4 text-center open-sans-bold red-hn my-5"><span class="red-hn-accent">Media europea</span> nello stesso periodo: <span class="red-hn-accent">9</span> %</p>
+
+        <a class="btn wave-btn2 mt-5 px-4 py-2 text-white open-sans-regular d-block mx-auto" href="" style="width: fit-content;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Confronta&nbsp;ancora <img class="d-flex w-20px ms-2" src="/frontend/assets/icons/rotate.svg"></span></a>
+    </div>
 
 </div>
 <div class="container-max-850px">
@@ -133,9 +158,28 @@
                     <div class="select-wrapper">
                         <select class="form-select" id="mese_step2" name="mese_step2" required="">
                             <option value="" disabled="" selected="">Mese</option>
-                            <option value="Gennaio">Gennaio</option>
-                            <option value="Febbraio">Febbraio</option>
-                            <option value="Marzo">Marzo</option>
+                            <!-- var mesiMap -->
+                            <?php
+
+                            $mesiMap = [
+                                "Gennaio" => 1,
+                                "Febbraio" => 2,
+                                "Marzo" => 3,
+                                "Aprile" => 4,
+                                "Maggio" => 5,
+                                "Giugno" => 6,
+                                "Luglio" => 7,
+                                "Agosto" => 8,
+                                "Settembre" => 9,
+                                "Ottobre" => 10,
+                                "Novembre" => 11,
+                                "Dicembre" => 12,
+                            ];
+
+                            foreach (array_keys($mesiMap) as $mese) {
+                                echo "<option value=\"$mese\">$mese</option>";
+                            } ?>
+
                         </select>
                     </div>
 
@@ -155,9 +199,13 @@
                     <div class="select-wrapper">
                         <select class="form-select" id="mese_start_step2" name="mese_start_step2" required="">
                             <option value="" disabled="" selected="">Mese</option>
-                            <option value="Gennaio">Gennaio</option>
-                            <option value="Febbraio">Febbraio</option>
-                            <option value="Marzo">Marzo</option>
+
+                            <!-- var mesiMap -->
+                            <?php
+                            foreach (array_keys($mesiMap) as $mese) {
+                                echo "<option value=\"$mese\">$mese</option>";
+                            } ?>
+
                         </select>
                     </div>
 

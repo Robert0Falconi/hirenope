@@ -240,6 +240,24 @@ function gotoStep3() {
     document.getElementById('messaggio_step3')?.classList.remove('d-none');
 }
 
+function gotoStep4() {
+    document.querySelector('[data-step="3"]')?.classList.add('d-none');
+    const step4 = document.querySelector('[data-step="4"]');
+    if (step4) step4.classList.remove('d-none');
+
+    err2?.classList.add('d-none');
+
+    // Nasconde numero step
+    document.getElementById('stepIndicator')?.classList.add('d-none');
+
+    // Nasconde Avanti
+    document.querySelector('.wave-btn')?.classList.add('d-none');
+
+    // --- Mostra il messaggio dello step ---
+    document.getElementById('messaggio_step3')?.classList.add('d-none');
+    document.getElementById('messaggio_step4')?.classList.remove('d-none');
+}
+
 
 // -----------------------------
 // Avvio

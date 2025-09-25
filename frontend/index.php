@@ -21,14 +21,12 @@
     <!-- JQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
         integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    
+
     <!-- JavaScript -->
     <script src="/frontend/assets/js/inactive-btn.js" defer></script>
     <script src="/frontend/assets/js/form.js" defer></script>
     <script src="/frontend/assets/js/filtri.js" defer></script>
-    <script>
-        const paeseCtrl = initPaeseSelect();
-    </script>
+
 </head>
 
 <body>
