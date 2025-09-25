@@ -4,10 +4,9 @@ from sqlalchemy import Column, Integer, String
 from sqlalchemy.ext.declarative import declarative_base
 
 
-
-
 # Creazione della classe Base
 Base = declarative_base()
+
 
 class Paese(Base):
     
@@ -16,16 +15,19 @@ class Paese(Base):
     __tablename__ = "paesi"
     
     id = Column(Integer, primary_key=True, autoincrement=True)
+    sigla = Column(String(255), nullable=False)
     nome = Column(String(255), nullable=False)
     
-    def __init__(self, nome):
+    def __init__(self, sigla, nome):
         """
         Costruttore della classe Paese
         
         Args:
+            sigla (str): Abbreviazione del nome del paese
             nome (str): Nome del paese
             
         """
+        self.sigla = sigla
         self.nome = nome
         
     
@@ -33,13 +35,13 @@ class Paese(Base):
         """
         Rappresentazione dettagliata dell'oggetto per debug
         """
-        return (f"<Paese(id={self.id}, nome='{self.nome}')>")
+        return (f"<Paese(id={self.id}, sigla='{self.sigla}, nome='{self.nome}')>")
     
     def __str__(self):
         """
         Rappresentazione user-friendly dell'oggetto
         """
-        return f"{self.nome}"
+        return f"{self.sigla - self.nome}"
     
     def to_dict(self):
         """
@@ -50,7 +52,8 @@ class Paese(Base):
         """
         return {
             'id': self.id,
-            'nome': self.nome,
+            'sigla': self.sigla,
+            'nome': self.nome
         }
     
     def info_completa(self):
@@ -60,6 +63,7 @@ class Paese(Base):
         Returns:
             str: Informazioni complete del paese
         """
+        infoPaese = f"Sigla: {self.sigla}\n"
         infoPaese = f"Nome: {self.nome}\n"
         
             
