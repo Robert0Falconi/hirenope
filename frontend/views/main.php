@@ -43,38 +43,38 @@
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country1" name="country1" required>
                         <option value="" disabled selected>Paese A</option>
-                        <option value="European Union">European Union</option>
-                        <option value="Euro area">Euro area</option>
-                        <option value="Belgium">Belgium</option>
+                        <option value="European Union">Unione Europea</option>
+                        <option value="Euro area">Euro Area</option>
+                        <option value="Belgium">Belgio</option>
                         <option value="Bulgaria">Bulgaria</option>
-                        <option value="Czechia">Czechia</option>
-                        <option value="Denmark">Denmark</option>
-                        <option value="Germany">Germany</option>
+                        <option value="Czechia">Repubblica Ceca</option>
+                        <option value="Denmark">Danimarca</option>
+                        <option value="Germany">Germania</option>
                         <option value="Estonia">Estonia</option>
-                        <option value="Ireland">Ireland</option>
-                        <option value="Greece">Greece</option>
-                        <option value="Spain">Spain</option>
-                        <option value="France">France</option>
-                        <option value="Croatia">Croatia</option>
-                        <option value="Italy">Italy</option>
-                        <option value="Cyprus">Cyprus</option>
-                        <option value="Latvia">Latvia</option>
-                        <option value="Lithuania">Lithuania</option>
-                        <option value="Luxembourg">Luxembourg</option>
-                        <option value="Hungary">Hungary</option>
+                        <option value="Ireland">Irlanda</option>
+                        <option value="Greece">Grecia</option>
+                        <option value="Spain">Spagna</option>
+                        <option value="France">Francia</option>
+                        <option value="Croatia">Croazia</option>
+                        <option value="Italy">Italia</option>
+                        <option value="Cyprus">Cipro</option>
+                        <option value="Latvia">Lettonia</option>
+                        <option value="Lithuania">Lituania</option>
+                        <option value="Luxembourg">Lussemburgo</option>
+                        <option value="Hungary">Ungheria</option>
                         <option value="Malta">Malta</option>
-                        <option value="Netherlands">Netherlands</option>
+                        <option value="Netherlands">Paesi Bassi</option>
                         <option value="Austria">Austria</option>
-                        <option value="Poland">Poland</option>
-                        <option value="Portugal"></option>
+                        <option value="Poland">Polonia</option>
+                        <option value="Portugal">Portogallo</option>
                         <option value="Romania">Romania</option>
                         <option value="Slovenia">Slovenia</option>
-                        <option value="Slovakia">Slovakia</option>
-                        <option value="Finland">Finland</option>
-                        <option value="Sweden">Sweden</option>
-                        <option value="Iceland">Iceland</option>
-                        <option value="Norway">Norway</option>
-                        <option value="Switzerland">Switzerland</option>
+                        <option value="Slovakia">Slovacchia</option>
+                        <option value="Finland">Finlandia</option>
+                        <option value="Sweden">Svezia</option>
+                        <option value="Iceland">Islanda</option>
+                        <option value="Norway">Norvegia</option>
+                        <option value="Switzerland">Svizzera</option>
                     </select>
                 </div>
             </div>
@@ -84,38 +84,38 @@
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country2" name="country2" required>
                         <option value="" disabled selected>Paese B</option>
-                        <option value="European Union">European Union</option>
-                        <option value="Euro area">Euro area</option>
-                        <option value="Belgium">Belgium</option>
+                        <option value="European Union">Unione Europea</option>
+                        <option value="Euro area">Euro Area</option>
+                        <option value="Belgium">Belgio</option>
                         <option value="Bulgaria">Bulgaria</option>
-                        <option value="Czechia">Czechia</option>
-                        <option value="Denmark">Denmark</option>
-                        <option value="Germany">Germany</option>
+                        <option value="Czechia">Repubblica Ceca</option>
+                        <option value="Denmark">Danimarca</option>
+                        <option value="Germany">Germania</option>
                         <option value="Estonia">Estonia</option>
-                        <option value="Ireland">Ireland</option>
-                        <option value="Greece">Greece</option>
-                        <option value="Spain">Spain</option>
-                        <option value="France">France</option>
-                        <option value="Croatia">Croatia</option>
-                        <option value="Italy">Italy</option>
-                        <option value="Cyprus">Cyprus</option>
-                        <option value="Latvia">Latvia</option>
-                        <option value="Lithuania">Lithuania</option>
-                        <option value="Luxembourg">Luxembourg</option>
-                        <option value="Hungary">Hungary</option>
+                        <option value="Ireland">Irlanda</option>
+                        <option value="Greece">Grecia</option>
+                        <option value="Spain">Spagna</option>
+                        <option value="France">Francia</option>
+                        <option value="Croatia">Croazia</option>
+                        <option value="Italy">Italia</option>
+                        <option value="Cyprus">Cipro</option>
+                        <option value="Latvia">Lettonia</option>
+                        <option value="Lithuania">Lituania</option>
+                        <option value="Luxembourg">Lussemburgo</option>
+                        <option value="Hungary">Ungheria</option>
                         <option value="Malta">Malta</option>
-                        <option value="Netherlands">Netherlands</option>
+                        <option value="Netherlands">Paesi Bassi</option>
                         <option value="Austria">Austria</option>
-                        <option value="Poland">Poland</option>
-                        <option value="Portugal"></option>
+                        <option value="Poland">Polonia</option>
+                        <option value="Portugal">Portogallo</option>
                         <option value="Romania">Romania</option>
                         <option value="Slovenia">Slovenia</option>
-                        <option value="Slovakia">Slovakia</option>
-                        <option value="Finland">Finland</option>
-                        <option value="Sweden">Sweden</option>
-                        <option value="Iceland">Iceland</option>
-                        <option value="Norway">Norway</option>
-                        <option value="Switzerland">Switzerland</option>
+                        <option value="Slovakia">Slovacchia</option>
+                        <option value="Finland">Finlandia</option>
+                        <option value="Sweden">Svezia</option>
+                        <option value="Iceland">Islanda</option>
+                        <option value="Norway">Norvegia</option>
+                        <option value="Switzerland">Svizzera</option>
                     </select>
                 </div>
             </div>
@@ -209,57 +209,57 @@
 
 <!-- metti questo script in fondo al body o dentro DOMContentLoaded -->
 <script>
-// Utility: restituisce il testo dell'opzione selezionata
-function getSelectedText(selectEl) {
-  if (!selectEl) return '';
-  const idx = selectEl.selectedIndex;
-  return (idx > -1 && selectEl.options[idx]) ? selectEl.options[idx].text.trim() : '';
-}
+    // Utility: restituisce il testo dell'opzione selezionata
+    function getSelectedText(selectEl) {
+        if (!selectEl) return '';
+        const idx = selectEl.selectedIndex;
+        return (idx > -1 && selectEl.options[idx]) ? selectEl.options[idx].text.trim() : '';
+    }
 
-// Aggiorna gli span .paese1 e .paese2
-function updatePaesi() {
-  const sel1 = document.getElementById('country1');
-  const sel2 = document.getElementById('country2');
-  const messaggio = document.getElementById('messaggio_step3');
+    // Aggiorna gli span .paese1 e .paese2
+    function updatePaesi() {
+        const sel1 = document.getElementById('country1');
+        const sel2 = document.getElementById('country2');
+        const messaggio = document.getElementById('messaggio_step3');
 
-  // se i select non esistono, esci silenziosamente
-  if (!sel1 || !sel2 || !messaggio) return false;
+        // se i select non esistono, esci silenziosamente
+        if (!sel1 || !sel2 || !messaggio) return false;
 
-  const text1 = getSelectedText(sel1);
-  const text2 = getSelectedText(sel2);
+        const text1 = getSelectedText(sel1);
+        const text2 = getSelectedText(sel2);
 
-  // aggiorna tutti gli span (in caso ce ne siano più di uno)
-  document.querySelectorAll('.paese1').forEach(el => el.textContent = text1);
-  document.querySelectorAll('.paese2').forEach(el => el.textContent = text2);
+        // aggiorna tutti gli span (in caso ce ne siano più di uno)
+        document.querySelectorAll('.paese1').forEach(el => el.textContent = text1);
+        document.querySelectorAll('.paese2').forEach(el => el.textContent = text2);
 
-  return true;
-}
+        return true;
+    }
 
-// hook: al click sul pulsante "Avanti"
-document.getElementById('nextStepButton')?.addEventListener('click', function (e) {
-  e.preventDefault(); // evita navigazione di default
-  const ok = updatePaesi();
+    // hook: al click sul pulsante "Avanti"
+    document.getElementById('nextStepButton')?.addEventListener('click', function(e) {
+        e.preventDefault(); // evita navigazione di default
+        const ok = updatePaesi();
 
-  if (!ok) {
-    // comportamento a scelta: mostra un messaggio di errore o evidenzia i select
-    // qui un esempio semplice:
-    if (!document.getElementById('country1').value) document.getElementById('country1').focus();
-    else if (!document.getElementById('country2').value) document.getElementById('country2').focus();
-    return;
-  }
+        if (!ok) {
+            // comportamento a scelta: mostra un messaggio di errore o evidenzia i select
+            // qui un esempio semplice:
+            if (!document.getElementById('country1').value) document.getElementById('country1').focus();
+            else if (!document.getElementById('country2').value) document.getElementById('country2').focus();
+            return;
+        }
 
-  // Se hai un sistema di wizard, qui puoi procedere allo step successivo.
-  // Es: apri la sezione successiva, rimuovi la classe active, ecc.
-  // Se non vuoi che il codice faccia altro, rimuovi o commenta la riga seguente.
-  // goToStep(3); // esempio: funzione tua che cambia step
-});
+        // Se hai un sistema di wizard, qui puoi procedere allo step successivo.
+        // Es: apri la sezione successiva, rimuovi la classe active, ecc.
+        // Se non vuoi che il codice faccia altro, rimuovi o commenta la riga seguente.
+        // goToStep(3); // esempio: funzione tua che cambia step
+    });
 
-// Aggiorna in tempo reale quando l'utente modifica i select (utile se passi di tab)
-['country1', 'country2'].forEach(id => {
-  const sel = document.getElementById(id);
-  if (sel) sel.addEventListener('change', updatePaesi);
-});
+    // Aggiorna in tempo reale quando l'utente modifica i select (utile se passi di tab)
+    ['country1', 'country2'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) sel.addEventListener('change', updatePaesi);
+    });
 
-// opzionale: prova ad aggiornare al caricamento della pagina (se i select sono pre-selezionati)
-document.addEventListener('DOMContentLoaded', updatePaesi);
+    // opzionale: prova ad aggiornare al caricamento della pagina (se i select sono pre-selezionati)
+    document.addEventListener('DOMContentLoaded', updatePaesi);
 </script>
