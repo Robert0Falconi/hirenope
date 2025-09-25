@@ -184,10 +184,10 @@
                     <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
                 </div>
                 <div class="col-4 col-md-3">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex rotate-next w-20px me-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
                 </div>
                 <div class="col-4 col-md-3">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex rotate-next w-20px me-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
                 </div>
             </div>
             <div class="row container align-items-center mt-4">
