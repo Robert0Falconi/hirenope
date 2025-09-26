@@ -5,7 +5,7 @@ import pymysql
 
 
 # Creazione del motore SQLAlchemy
-engine = create_engine("mysql+pymysql://root:mysql-pwd@localhost:33060/database")
+engine = create_engine("mysql+pymysql://root:mysql-pwd@localhost:3306/database")
 
 # Creazione della sessione
 Session = sessionmaker(bind=engine)
