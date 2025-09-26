@@ -37,7 +37,14 @@
     <!-- Messaggio step4 -->
     <div class="w-100 d-none" id="messaggio_step4">
         <p class="h1 text-center open-sans-bold red-hn mt-3 mt-sm-0">Ecco i risultati del confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Unione Europea</span>.</p>
-        <p class="text-center open-sans-regular red-hn mb-5 mt-3 mt-sm-5 px-2 px-sm-0">i cittadini disoccupati nel periodo compreso tra 01/2024 e 01/2025 non li abbiamo. Abbiate fede.</p>
+        <p class="text-center open-sans-regular red-hn mb-5 mt-3 mt-sm-5 px-2 px-sm-0">
+            i cittadini disoccupati nel periodo compreso tra
+            <span class="periodo_start">01/2024</span>
+            e
+            <span class="periodo_end">01/2025</span>
+            non li abbiamo. Abbiate fede.
+        </p>
+
 
 
         <div class="row">
@@ -47,7 +54,8 @@
 
             <div class="col-6">
                 <p class="red-hn h3 text-center open-sans-bold">
-                    <span class="red-hn-accent display-1 open-sans-bold me-1 me-sm-2">9</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese2">Paese2</span></p>
+                    <span class="red-hn-accent display-1 open-sans-bold me-1 me-sm-2">9</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese2">Paese2</span>
+                </p>
             </div>
         </div>
 
@@ -227,13 +235,13 @@
                 <div class="col-12 col-md-3 mb-4 mb-md-0">
                     <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center mt-4 mt-sm-0">Genere</div>
                 </div>
-                <div class="col-4 col-md-3 px-1 px-sm-0">
+                <div class="col-4 col-md-3 px-1 px-sm-2">
                     <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
                 </div>
-                <div class="col-4 col-md-3 px-1 px-sm-0">
+                <div class="col-4 col-md-3 px-1 px-sm-2">
                     <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
                 </div>
-                <div class="col-4 col-md-3 px-1 px-sm-0">
+                <div class="col-4 col-md-3 px-1 px-sm-2">
                     <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
                 </div>
             </div>
@@ -241,13 +249,13 @@
                 <div class="col-12 col-md-3 my-4 my-md-0">
                     <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center">Età (anni)</div>
                 </div>
-                <div class="col-4 col-md-3 px-1 px-sm-0">
+                <div class="col-4 col-md-3 px-1 px-sm-2">
                     <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
                 </div>
-                <div class="col-4 col-md-3 px-1 px-sm-0">
+                <div class="col-4 col-md-3 px-1 px-sm-2">
                     <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">meno&nbsp;di&nbsp;25</div>
                 </div>
-                <div class="col-4 col-md-3 px-1 px-sm-0">
+                <div class="col-4 col-md-3 px-1 px-sm-2">
                     <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">da&nbsp;25&nbsp;a&nbsp;74</div>
                 </div>
             </div>
@@ -326,4 +334,175 @@
 
     // opzionale: prova ad aggiornare al caricamento della pagina (se i select sono pre-selezionati)
     document.addEventListener('DOMContentLoaded', updatePaesi);
+
+
+    // Nuova
+    (function() {
+        // Mapper mesi italiano -> numero
+        const MONTH_MAP = {
+            'gennaio': '01',
+            'febbraio': '02',
+            'marzo': '03',
+            'aprile': '04',
+            'maggio': '05',
+            'giugno': '06',
+            'luglio': '07',
+            'agosto': '08',
+            'settembre': '09',
+            'ottobre': '10',
+            'novembre': '11',
+            'dicembre': '12'
+        };
+
+        function normalize(s) {
+            return s ? s.toString().trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') : '';
+        }
+
+        function getSelectedTextSafe(sel) {
+            if (!sel) return '';
+            const i = sel.selectedIndex;
+            return (i > -1 && sel.options[i]) ? sel.options[i].text.trim() : '';
+        }
+
+        function monthNumberFromSelect(sel) {
+            if (!sel) return '';
+            const v = (sel.value || '').toString().trim();
+            if (/^\d{1,2}$/.test(v)) {
+                const n = parseInt(v, 10);
+                if (n >= 1 && n <= 12) return n < 10 ? '0' + n : '' + n;
+            }
+            const txt = normalize(getSelectedTextSafe(sel));
+            if (MONTH_MAP[txt]) return MONTH_MAP[txt];
+            const vtxt = normalize(v);
+            if (MONTH_MAP[vtxt]) return MONTH_MAP[vtxt];
+            return '';
+        }
+
+        function isYearSelect(sel) {
+            if (!sel) return false;
+            for (let i = 0; i < sel.options.length; i++) {
+                if (/^\d{4}$/.test(sel.options[i].text.trim())) return true;
+            }
+            for (let i = 0; i < sel.options.length; i++) {
+                if (/^\d{4}$/.test((sel.options[i].value || '').toString().trim())) return true;
+            }
+            return false;
+        }
+
+        // Funzione principale (esposta su window per compatibilità)
+        window.updatePeriodo = function updatePeriodo() {
+            try {
+                const messaggio_periodo = document.getElementById('messaggio_step4');
+                if (!messaggio_periodo) {
+                    console.debug('updatePeriodo: messaggio_step4 non trovato');
+                    return false;
+                }
+
+                const step2 = document.querySelector('.step-content[data-step="2"]');
+                let startMonth = document.getElementById('mese_start_step2') || document.getElementById('mese_step2') || null;
+                let startYear = document.getElementById('anno_start_step2') || document.getElementById('anno_step2') || null;
+                let endMonth = document.getElementById('mese_end_step2') || document.getElementById('mese_start_step2') || document.getElementById('mese_step2') || null;
+                let endYear = document.getElementById('anno_end_step2') || document.getElementById('anno_start_step2') || document.getElementById('anno_step2') || null;
+
+                if (step2) {
+                    const selects = Array.from(step2.querySelectorAll('select'));
+                    if (selects.length >= 4) {
+                        // Usa l'ordine DOM quando ci sono 4 select (evita ambiguità)
+                        startMonth = selects[0];
+                        startYear = selects[1];
+                        endMonth = selects[2];
+                        endYear = selects[3];
+                        console.debug('updatePeriodo: mapping by DOM order (4 selects):', startMonth.id, startYear.id, endMonth.id, endYear.id);
+                    } else {
+                        console.debug('updatePeriodo: selects in step2 <4, using explicit id mapping or detection');
+                        // Se meno di 4, proviamo a inferire con isYearSelect
+                        if (selects.length > 0) {
+                            // separa in anni e mesi
+                            const months = selects.filter(s => !isYearSelect(s));
+                            const years = selects.filter(s => isYearSelect(s));
+                            if (months.length > 0 && !startMonth) startMonth = months[0];
+                            if (months.length > 1 && !endMonth) endMonth = months[1];
+                            if (years.length > 0 && !startYear) startYear = years[0];
+                            if (years.length > 1 && !endYear) endYear = years[1];
+                            console.debug('updatePeriodo: inferred selects:', months.map(s => s.id || s.name || s.tagName), years.map(s => s.id || s.name || s.tagName));
+                        }
+                    }
+                } else {
+                    console.debug('updatePeriodo: step2 non trovato, using explicit id mapping');
+                }
+
+                // se non abbiamo proprio nulla, esci
+                if (!startMonth && !endMonth && !startYear && !endYear) {
+                    console.debug('updatePeriodo: nessun select periodo trovato');
+                    return false;
+                }
+
+                // ottieni i testi per .mese_*/.anno_*
+                const textStartMonth = getSelectedTextSafe(startMonth) || '';
+                const textEndMonth = getSelectedTextSafe(endMonth) || '';
+                const textStartYear = getSelectedTextSafe(startYear) || '';
+                const textEndYear = getSelectedTextSafe(endYear) || '';
+
+                // aggiorna i vecchi span (se presenti)
+                document.querySelectorAll('.anno_start').forEach(el => el.textContent = textStartYear);
+                document.querySelectorAll('.anno_end').forEach(el => el.textContent = textEndYear);
+                document.querySelectorAll('.mese_start').forEach(el => el.textContent = textStartMonth);
+                document.querySelectorAll('.mese_end').forEach(el => el.textContent = textEndMonth);
+
+                // costruisci stringhe di visualizzazione
+                const mmStart = monthNumberFromSelect(startMonth);
+                const mmEnd = monthNumberFromSelect(endMonth);
+                const startDateStr = (mmStart && textStartYear) ? `${mmStart}/${textStartYear}` : ((textStartMonth && textStartYear) ? `${textStartMonth} ${textStartYear}` : '--/----');
+                const endDateStr = (mmEnd && textEndYear) ? `${mmEnd}/${textEndYear}` : ((textEndMonth && textEndYear) ? `${textEndMonth} ${textEndYear}` : '--/----');
+
+                // aggiorna i due span nel paragrafo
+                document.querySelectorAll('.periodo_start').forEach(el => el.textContent = startDateStr);
+                document.querySelectorAll('.periodo_end').forEach(el => el.textContent = endDateStr);
+
+                console.debug('updatePeriodo: risultato', {
+                    startDateStr,
+                    endDateStr
+                });
+                return true;
+            } catch (err) {
+                console.error('updatePeriodo: errore', err);
+                return false;
+            }
+        };
+
+        // attach listeners ai select dentro step2 (evita doppie attaccature)
+        function attachStep2Listeners() {
+            const step2 = document.querySelector('.step-content[data-step="2"]');
+            if (!step2) return;
+            const selects = Array.from(step2.querySelectorAll('select'));
+            selects.forEach(s => {
+                if (!s.__updatePeriodoAttached) {
+                    s.addEventListener('change', window.updatePeriodo);
+                    s.__updatePeriodoAttached = true;
+                }
+            });
+        }
+
+        // MutationObserver per catturare select aggiunti dinamicamente
+        function observeStep2() {
+            const step2 = document.querySelector('.step-content[data-step="2"]');
+            if (!step2) return;
+            const mo = new MutationObserver(() => {
+                attachStep2Listeners();
+                // chiamala subito nel caso i valori siano preimpostati
+                window.updatePeriodo();
+            });
+            mo.observe(step2, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            attachStep2Listeners();
+            observeStep2();
+            window.updatePeriodo(); // esegui subito per sincronizzare
+        });
+
+    })();
 </script>
