@@ -38,14 +38,18 @@
     <div class="w-100 d-none" id="messaggio_step4">
         <p class="h1 text-center open-sans-bold red-hn mt-3 mt-sm-0">Ecco i risultati del confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Unione Europea</span>.</p>
         <p class="text-center open-sans-regular red-hn mb-5 mt-3 mt-sm-5 px-2 px-sm-0">
-            i cittadini disoccupati nel periodo compreso tra
-            <span class="periodo_start">01/2024</span>
+            <!-- filtro sesso -->
+            <span class="open-sans-regular" id="messaggio">I cittadini disoccupati</span>
+            <!-- filtro età -->
+            <span class="open-sans-regular" id="eta"></span>
+            nel periodo compreso tra
+            <!-- filtro mese/anno inizio -->
+            <span class="red-hn-accent open-sans-bold periodo_start"></span>
             e
-            <span class="periodo_end">01/2025</span>
-            non li abbiamo. Abbiate fede.
+            <!-- filtro mese/anno fine -->
+            <span class="red-hn-accent open-sans-bold periodo_end"></span>
+            sono:
         </p>
-
-
 
         <div class="row">
             <div class="col-6 border-end-hn">
@@ -236,13 +240,13 @@
                     <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center mt-4 mt-sm-0">Genere</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#" id="tutti">Tutti</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="uomini"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="donne"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
                 </div>
             </div>
             <div class="row container align-items-center mt-4 mx-auto">
@@ -250,13 +254,13 @@
                     <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center">Età (anni)</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#" id="age_all">Tutti</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">meno&nbsp;di&nbsp;25</div>
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="age_25">meno&nbsp;di&nbsp;25</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">da&nbsp;25&nbsp;a&nbsp;74</div>
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" id="age_74" href="#">da&nbsp;25&nbsp;a&nbsp;74</div>
                 </div>
             </div>
         </div>
@@ -505,4 +509,47 @@
         });
 
     })();
+
+    // Mappa ID -> testo da mostrare
+    const messaggi = {
+        tutti: "I cittadini disoccupati",
+        donne: "Le donne disoccupate",
+        uomini: "Gli uomini disoccupati"
+    };
+
+    // Seleziona tutti i bottoni
+    const bottoni = document.querySelectorAll(".option-btn1riga");
+    const messaggio = document.getElementById("messaggio");
+
+    bottoni.forEach(bottone => {
+        bottone.addEventListener("click", () => {
+            // aggiorna il testo
+            messaggio.textContent = messaggi[bottone.id];
+
+            // gestisci la classe "active"
+            bottoni.forEach(btn => btn.classList.remove("active"));
+            bottone.classList.add("active");
+        });
+    });
+
+    // Mappa ID -> testo da mostrare
+    const etaMessaggi = {
+        age_all: "",
+        age_25: "di età inferiore ai 25 anni e",
+        age_74: "di età compresa tra i 25 e i 74 anni e"
+    };
+
+    const bottoniEta = document.querySelectorAll(".option-btn2riga");
+    const eta = document.getElementById("eta");
+
+    bottoniEta.forEach(bottone => {
+        bottone.addEventListener("click", () => {
+            // aggiorna il testo nello span
+            eta.textContent = etaMessaggi[bottone.id];
+
+            // gestisci la classe "active"
+            bottoniEta.forEach(btn => btn.classList.remove("active"));
+            bottone.classList.add("active");
+        });
+    });
 </script>
