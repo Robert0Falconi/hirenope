@@ -63,7 +63,8 @@
 .border-red-hn {
     border: 4px solid var(--hn-red);
 }
-.border-end-hn{
+
+.border-end-hn {
     border-right: 4px solid var(--hn-red);
 }
 
@@ -80,6 +81,7 @@
 .w-10px {
     width: 10px;
 }
+
 .w-20px {
     width: 20px;
 }
@@ -115,12 +117,13 @@
     left: 50%;
     transform: translateX(-50%) translateY(-50%) !important;
 }
+
 .filtro-hn {
     filter: invert(20%) sepia(100%) saturate(7500%) hue-rotate(40deg) brightness(63%) contrast(130%);
 }
 
-.btn:hover > .filtro-hn,
-.btn.active > .filtro-hn {
+.btn:hover>.filtro-hn,
+.btn.active>.filtro-hn {
     filter: invert(1);
 }
 
@@ -222,13 +225,16 @@
 /* Fine ProgressBar */
 
 /* Inizio Bottoni */
-.option-btn1riga, .option-btn2riga,
- .option-btn1riga:active, .option-btn2riga:active{
+.option-btn1riga,
+.option-btn2riga,
+.option-btn1riga:active,
+.option-btn2riga:active {
     color: var(--hn-red);
     border: 2px solid var(--hn-red) !important;
 }
 
-.option-btn1riga:active, .option-btn2riga:active{
+.option-btn1riga:active,
+.option-btn2riga:active {
     background-color: var(--hn-red) !important;
     color: white !important;
 }
@@ -242,7 +248,8 @@
     color: white;
 }
 
-.wave-btn, .wave-btn2 {
+.wave-btn,
+.wave-btn2 {
     padding: 16px 24px;
     position: relative;
     display: inline-block;
@@ -256,12 +263,14 @@
     overflow: hidden;
 }
 
-.wave-btn span, .wave-btn2 span {
+.wave-btn span,
+.wave-btn2 span {
     position: relative !important;
     z-index: 1 !important;
 }
 
-.wave-btn::before, .wave-btn2::before {
+.wave-btn::before,
+.wave-btn2::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -272,7 +281,8 @@
     transition: transform var(--wave-duration) var(--wave-ease);
 }
 
-.wave-btn-main::before, .wave-btn2-main::before {
+.wave-btn-main::before,
+.wave-btn2-main::before {
     background: var(--hn-red) !important;
 }
 
@@ -314,16 +324,20 @@
 /* Responsive Mobile */
 @media (max-width: 600px) {
     .logo {
-        max-width: 120px;
+        max-width: 130px;
         margin: 20px auto;
     }
 
     h1,
     .h1 {
-        font-size: 1.5rem !important;
+        font-size: 1.3rem !important;
     }
 
     .text-mobile-small {
         font-size: 0.75rem !important;
+    }
+
+    .alert {
+        margin-top: -20px;
     }
 }

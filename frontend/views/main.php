@@ -21,40 +21,39 @@
 
 
     <!-- Messaggio iniziale -->
-    <h1 class="h1 text-center open-sans-bold red-hn mt-md-5" id="messaggio_iniziale">Seleziona due Paesi per ottenere
+    <h1 class="h1 text-center open-sans-bold red-hn mt-md-5 px-2" id="messaggio_iniziale">Seleziona due Paesi per ottenere
         il <span class="red-hn-accent">tasso di disoccupazione</span> in %:</h1>
 
     <!-- Messaggio step2 -->
-    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step2">
+    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 px-2 d-none" id="messaggio_step2">
         In relazione a quale periodo vuoi il confronto tra
         <span class="red-hn-accent paese1">Paese1</span> e
         <span class="red-hn-accent paese2">Paese2</span>?
     </h2>
 
     <!-- Messaggio step3 -->
-    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 d-none" id="messaggio_step3">Vuoi applicare dei filtri per il confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Paese2</span>?</h2>
+    <h2 class="h1 text-center open-sans-bold red-hn mt-md-5 px-2 d-none" id="messaggio_step3">Vuoi applicare dei filtri per il confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Paese2</span>?</h2>
 
     <!-- Messaggio step4 -->
     <div class="w-100 d-none" id="messaggio_step4">
-        <p class="h1 text-center open-sans-bold red-hn">Ecco i risultati del confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Unione Europea</span>.</p>
-        <p class="h4 text-center open-sans-bold red-hn my-5">i cittadini disoccupati nel periodo compreso tra 01/2024 e 01/2025 non li abbiamo. Abbiate fede.</p>
+        <p class="h1 text-center open-sans-bold red-hn mt-3 mt-sm-0">Ecco i risultati del confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Unione Europea</span>.</p>
+        <p class="text-center open-sans-regular red-hn mb-5 mt-3 mt-sm-5 px-2 px-sm-0">i cittadini disoccupati nel periodo compreso tra 01/2024 e 01/2025 non li abbiamo. Abbiate fede.</p>
 
 
         <div class="row">
             <div class="col-6 border-end-hn">
-                <p class="red-hn h3 text-center open-sans-bold"><span class="red-hn-accent display-1 open-sans-bold me-2">12</span><span class="h1 open-sans-bold">%</span> in <span class="paese1">Paese1</span></p>
+                <p class="red-hn h3 text-center open-sans-bold"><span class="red-hn-accent display-1 open-sans-bold me-1 me-sm-2">12</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese1">Paese1</span></p>
             </div>
 
             <div class="col-6">
                 <p class="red-hn h3 text-center open-sans-bold">
-                    <span class="red-hn-accent display-1 open-sans-bold me-2">9</span>
-                    <span class="h1 open-sans-bold">%</span> in <span class="paese2">Paese2</span></p>
+                    <span class="red-hn-accent display-1 open-sans-bold me-1 me-sm-2">9</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese2">Paese2</span></p>
             </div>
         </div>
 
-        <p class="h4 text-center open-sans-bold red-hn my-5"><span class="red-hn-accent">Media europea</span> nello stesso periodo: <span class="red-hn-accent">9</span> %</p>
+        <p class="h4 text-center open-sans-bold red-hn my-5"><span class="red-hn-accent">Media europea</span> nello stesso periodo: <span class="red-hn-accent">9</span>%</p>
 
-        <a class="btn wave-btn2 mt-5 px-4 py-2 text-white open-sans-regular d-block mx-auto" href="" style="width: fit-content;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Confronta&nbsp;ancora <img class="d-flex w-20px ms-2" src="/frontend/assets/icons/rotate.svg"></span></a>
+        <a class="btn wave-btn2 mt-5 px-4 py-2 text-white open-sans-regular d-block mx-auto mb-5 mb-sm-0" href="" style="width: fit-content;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Confronta&nbsp;ancora <img class="d-flex w-20px ms-2" src="/frontend/assets/icons/rotate.svg"></span></a>
     </div>
 
 </div>
@@ -64,7 +63,7 @@
         <!-- Step 1 -->
         <div class="row w-100 gx-4 mb-4 step-content active" data-step="1">
 
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 mb-4 mb-sm-0 mt-4 mt-sm-0">
                 <!-- Paese A -->
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country1" name="country1" required>
@@ -151,7 +150,7 @@
         <div class="d-flex d-none w-100 gx-4 mb-4 step-content justify-content-center px-3 px-md-0" data-step="2">
             <div class="row align-items-end gap-3 justify-content-space-between">
 
-                <div class="col-12 col-md-5 d-flex align-items-end gap-3">
+                <div class="col-12 col-md-5 d-flex align-items-end gap-3 mb-4 mb-sm-0 mt-4 mt-sm-0">
 
                     <div class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">A partire da</div>
 
@@ -192,7 +191,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-12 col-md-5 d-flex align-items-end gap-3">
+                <div class="col-12 col-md-5 d-flex align-items-end gap-3 mb-3 mb-sm-0">
 
                     <p class="min-w-fit-content mb-0 red-hn open-sans-regular pe-2">fino a</p>
 
@@ -224,31 +223,31 @@
 
         <!-- Step 3 -->
         <div class="d-flex d-none flex-column w-100 gx-4 mb-4 step-content justify-content-center" data-step="3">
-            <div class="row container align-items-center">
+            <div class="row container align-items-center mx-auto">
                 <div class="col-12 col-md-3 mb-4 mb-md-0">
-                    <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center">Genere</div>
+                    <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center mt-4 mt-sm-0">Genere</div>
                 </div>
-                <div class="col-4 col-md-3">
+                <div class="col-4 col-md-3 px-1 px-sm-0">
                     <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
                 </div>
-                <div class="col-4 col-md-3">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
+                <div class="col-4 col-md-3 px-1 px-sm-0">
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
                 </div>
-                <div class="col-4 col-md-3">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
+                <div class="col-4 col-md-3 px-1 px-sm-0">
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
                 </div>
             </div>
-            <div class="row container align-items-center mt-4">
+            <div class="row container align-items-center mt-4 mx-auto">
                 <div class="col-12 col-md-3 my-4 my-md-0">
                     <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center">Età (anni)</div>
                 </div>
-                <div class="col-4 col-md-3">
+                <div class="col-4 col-md-3 px-1 px-sm-0">
                     <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#">Tutti</div>
                 </div>
-                <div class="col-4 col-md-3">
+                <div class="col-4 col-md-3 px-1 px-sm-0">
                     <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">meno&nbsp;di&nbsp;25</div>
                 </div>
-                <div class="col-4 col-md-3">
+                <div class="col-4 col-md-3 px-1 px-sm-0">
                     <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#">da&nbsp;25&nbsp;a&nbsp;74</div>
                 </div>
             </div>
@@ -257,7 +256,7 @@
 
         <!-- Messaggio di errore Step1 -->
         <div class="alert d-none open-sans-thin red-hn mb-0" id="errorMessage" role="alert">
-            <span class="open-sans-bold">AVVISO:</span> è necessario selezionare due paesi per procedere al confronto.
+            <span class="open-sans-bold mt-n2">AVVISO:</span> è necessario selezionare due paesi per procedere al confronto.
         </div>
 
         <!-- Messaggio di errore Step2 -->
@@ -267,7 +266,7 @@
 
 
         <!-- Avanti -->
-        <a id="nextStepButton" class="btn-inactive btn wave-btn mt-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
+        <a id="nextStepButton" class="btn-inactive btn wave-btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
 
     </form>
 </div>
