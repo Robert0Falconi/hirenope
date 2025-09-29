@@ -280,6 +280,10 @@
         <!-- Avanti -->
         <a id="nextStepButton" class="btn-inactive btn wave-btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
 
+        <!-- Avanti (finale)-->
+        <a id="lastStepButton" type="submit" class="btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
+
+
     </form>
 </div>
 
@@ -456,8 +460,19 @@
                 // costruisci stringhe di visualizzazione
                 const mmStart = monthNumberFromSelect(startMonth);
                 const mmEnd = monthNumberFromSelect(endMonth);
-                const startDateStr = (mmStart && textStartYear) ? `${mmStart}/${textStartYear}` : ((textStartMonth && textStartYear) ? `${textStartMonth} ${textStartYear}` : '--/----');
-                const endDateStr = (mmEnd && textEndYear) ? `${mmEnd}/${textEndYear}` : ((textEndMonth && textEndYear) ? `${textEndMonth} ${textEndYear}` : '--/----');
+
+                const startDateStr = (mmStart && textStartYear) ?
+                    `${textStartYear}-${String(mmStart).padStart(2,'0')}` :
+                    ((textStartMonth && textStartYear) ?
+                        `${textStartYear}-${textStartMonth}` :
+                        'AAAA-MM');
+
+                const endDateStr = (mmEnd && textEndYear) ?
+                    `${textEndYear}-${String(mmEnd).padStart(2,'0')}` :
+                    ((textEndMonth && textEndYear) ?
+                        `${textEndYear}-${textEndMonth}` :
+                        'AAAA-MM');
+
 
                 // aggiorna i due span nel paragrafo
                 document.querySelectorAll('.periodo_start').forEach(el => el.textContent = startDateStr);

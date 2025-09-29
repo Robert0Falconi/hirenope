@@ -1,3 +1,41 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    // Prende i valori dal form
+    $postData = [
+        "country1" => $_POST["country1"] ?? "",
+        "country2" => $_POST["country2"] ?? "",
+        "start_year" => $_POST["start_year"] ?? "",
+        "start_month" => $_POST["start_month"] ?? "",
+        "end_year" => $_POST["end_year"] ?? "",
+        "end_month" => $_POST["end_month"] ?? ""
+    ];
+
+    $url = "http://127.0.0.1:5001/get-unemployment-rate";
+
+    $options = [
+        "http" => [
+            "header" => "Content-type: application/x-www-form-urlencoded\r\n",
+            "method" => "POST",
+            "content" => http_build_query($postData)
+        ]
+    ];
+
+    $context = stream_context_create($options);
+    $response = file_get_contents($url, false, $context);
+
+    if ($response === FALSE) {
+        echo "Errore nella chiamata al backend Python";
+    } else {
+        $data = json_decode($response, true);
+        echo "<pre>";
+        print_r($data);
+        echo "</pre>";
+    }
+}
+?>
+
+
 <!doctype html>
 <html lang="it">
 
