@@ -18,32 +18,32 @@ periodoEnd = input("Inserisci il periodo finale (AAAA-MM): ")
 sex = input("Inserisci il sesso (M/F/T): ")
 age = input("Inserisci l'età (Y_LT25/Y25-74/TOTAL): ")
 
-# Query per prendere tutti i valori OBS_VALUE
+# Query SOLO per dati grezzi (Unadjusted)
 query = """
-    SELECT OBS_VALUE
+    SELECT OBS_VALUE, TIME_PERIOD, `Seasonal adjustment`
     FROM Data_set
     WHERE `Geopolitical entity (reporting)` = %s
       AND TIME_PERIOD BETWEEN %s AND %s
       AND sex = %s
       AND age = %s
+      AND `Unit of measure` = 'Percentage of population in the labour force'
+      AND `Seasonal adjustment` = 'Unadjusted data (i.e. neither seasonally adjusted nor calendar adjusted data)'
+    ORDER BY TIME_PERIOD
 """
 
-cursor.execute(query, (paese, periodoStart, periodoEnd, sex, age))
+params = [paese, periodoStart, periodoEnd, sex, age]
+
+cursor.execute(query, params)
 results = cursor.fetchall()
 
-# Controllo se ci sono valori
 if results:
-    # Converti tutti i valori in float (in caso siano stringhe)
-    values = [float(val[0]) for val in results]
+    values = []
+    for obs_value, time_period, seasonal_adj in results:
+        values.append(float(obs_value))
+        seasonal_short = seasonal_adj[:20] + "..." if len(seasonal_adj) > 20 else seasonal_adj
+    # Media dei risultati sul periodo
+    print(f"Media: {sum(values) / len(values):.2f}%")
 
-    # Stampa tutti i valori
-    print("\nValori OBS_VALUE:")
-    for val in values:
-        print(val)
-
-    # Calcola la media in Python
-    media = sum(values) / len(values)
-    print("\nMedia dei valori OBS_VALUE:", media)
 else:
     print("Nessun dato trovato per il periodo specificato.")
 
