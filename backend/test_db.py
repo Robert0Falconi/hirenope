@@ -14,7 +14,7 @@ cursor = conn.cursor()
 # Input da utente
 paese = input("Inserisci il paese (colonna 14): ")
 periodo = input("Inserisci il periodo (colonna 15): ")
-sex = input("Inserisci il sesso (M/F/Tutti): ")
+sex = input("Inserisci il sesso (M/F/T): ")
 age =  input("Inserisci l'età (Y_LT25/Y25-74/TOTAL): ")
 
 # Query (modifica i nomi colonna e tabella reali)

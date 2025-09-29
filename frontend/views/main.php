@@ -240,13 +240,13 @@
                     <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center mt-4 mt-sm-0">Genere</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#" id="tutti">Tutti</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#" id="tutti" value="T">Tutti</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="uomini"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="uomini" value="M"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="donne"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="donne" value="F"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
                 </div>
             </div>
             <div class="row container align-items-center mt-4 mx-auto">
@@ -254,13 +254,13 @@
                     <div class="min-w-fit-content mb-0 red-hn open-sans-bold pe-2 justify-content-center text-center">Età (anni)</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#" id="age_all">Tutti</div>
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#" id="age_all" value="TOTAL">Tutti</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="age_25">meno&nbsp;di&nbsp;25</div>
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="age_25" value="Y_LT25">meno&nbsp;di&nbsp;25</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" id="age_74" href="#">da&nbsp;25&nbsp;a&nbsp;74</div>
+                    <div class="btn option-btn2riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" id="age_74" value="Y25-74" href="#">da&nbsp;25&nbsp;a&nbsp;74</div>
                 </div>
             </div>
         </div>
@@ -281,7 +281,7 @@
         <a id="nextStepButton" class="btn-inactive btn wave-btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
 
         <!-- Avanti (finale)-->
-        <a id="lastStepButton" type="submit" class="btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
+        <!-- <a id="lastStepButton" type="submit" class="btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a> -->
 
 
     </form>
