@@ -1,8 +1,8 @@
 #file per rappresentazione di dati processati
 import matplotlib.pyplot as plt
-import logica_raccolta as lc
+import test_db as tdb
 
-df = lc.df_return()
+df = tdb.result
 
 df.plot()
 plt.title('Tasso di disoccupazione')
