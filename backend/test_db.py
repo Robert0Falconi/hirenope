@@ -2,7 +2,7 @@ import pymysql
 
 # Connessione al DB
 conn = pymysql.connect(
-    host="localhost",
+    host="10.10.0.118",
     port=3306,
     user="root",
     password="bimbiDeCarly_yeah",
