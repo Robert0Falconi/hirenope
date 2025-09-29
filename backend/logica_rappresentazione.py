@@ -4,7 +4,8 @@ import logica_raccolta as lc
 
 df = lc.df_return()
 
-df.plot(title= 'Tasso di disoccupazione mensile')
+df.plot()
+plt.title('Tasso di disoccupazione')
 plt.xlabel('Anno-Mese')
 plt.ylabel('Tasso di disoccupazione (%)')
 plt.grid(True)
