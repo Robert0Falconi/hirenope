@@ -22,5 +22,6 @@ def get_data(geo, age, sex, start, end):
     return df
 
 #raccolta dati
-df = get_data(indata.geo_input(), indata.age_input(), indata.sex_input(), indata.start_input(), indata.end_input())
-print(df)
+def df_return():
+    df = get_data(indata.geo_input(), indata.age_input(), indata.sex_input(), indata.start_input(), indata.end_input())
+    return df
