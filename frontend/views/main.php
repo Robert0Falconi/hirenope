@@ -287,36 +287,6 @@
     </form>
 </div>
 
-<script>
-async function getUnemploymentData(paese, periodoStart, periodoEnd, sex, age) {
-    try {
-        const response = await fetch(`${API_BASE_URL}/unemployment-data`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                paese: paese,
-                periodo_start: periodoStart,
-                periodo_end: periodoEnd,
-                sex: sex,
-                age: age
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const data = await response.json();
-        return data;
-    } catch (error) {
-        console.error('Errore nella chiamata API:', error);
-        throw error;
-    }
-}
-</script>
-
 
 <!-- metti questo script in fondo al body o dentro DOMContentLoaded -->
 <script>
