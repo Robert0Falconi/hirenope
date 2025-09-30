@@ -53,17 +53,17 @@
 
         <div class="row">
             <div class="col-6 border-end-hn">
-                <p class="red-hn h3 text-center open-sans-bold"><span class="red-hn-accent display-1 open-sans-bold me-1 me-sm-2">12</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese1">Paese1</span></p>
+                <p class="red-hn h3 text-center open-sans-bold"><span class="red-hn-accent display-1 paeseA open-sans-bold me-1 me-sm-2">-</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese1">Paese1</span></p>
             </div>
 
             <div class="col-6">
                 <p class="red-hn h3 text-center open-sans-bold">
-                    <span class="red-hn-accent display-1 open-sans-bold me-1 me-sm-2">9</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese2">Paese2</span>
+                    <span class="red-hn-accent display-1 paeseB open-sans-bold me-1 me-sm-2">-</span><span class="h1 open-sans-bold">%</span> in <br><span class="paese2">Paese2</span>
                 </p>
             </div>
         </div>
 
-        <p class="h4 text-center open-sans-bold red-hn my-5"><span class="red-hn-accent">Media europea</span> nello stesso periodo: <span class="red-hn-accent pe-1">9</span>%</p>
+        <!-- <p class="h4 text-center open-sans-bold red-hn my-5"><span class="red-hn-accent">Media europea</span> nello stesso periodo: <span class="red-hn-accent pe-1">-</span>%</p> -->
 
         <a class="btn wave-btn2 mt-5 px-4 py-2 text-white open-sans-regular d-block mx-auto mb-5 mb-sm-0" href="" style="width: fit-content;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Confronta&nbsp;ancora <img class="d-flex w-20px ms-2" src="/frontend/assets/icons/rotate.svg"></span></a>
     </div>

@@ -5,7 +5,17 @@ from typing import List, Dict, Any
 import logging
 from contextlib import contextmanager
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI(title="Unemployment Data API", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # aggiungi il dominio del tuo frontend
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Configurazione logging
 logging.basicConfig(level=logging.INFO)
@@ -13,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 # Configurazione database
 DB_CONFIG = {
-    "host": "localhost",
+    "host": "127.0.0.1",
     "port": 3306,
     "user": "root",
     "password": "bimbiDeCarly_yeah",
@@ -22,7 +32,8 @@ DB_CONFIG = {
 }
 
 class UnemploymentRequest(BaseModel):
-    paese: str
+    country1: str
+    country2: str
     periodo_start: str
     periodo_end: str
     sex: str
@@ -51,6 +62,7 @@ class UnemploymentData(BaseModel):
     obs_value: float
     time_period: str
     seasonal_adjustment: str
+    country: str 
 
 class UnemploymentResponse(BaseModel):
     success: bool
@@ -63,11 +75,12 @@ def get_db_connection():
     """Context manager per gestire le connessioni al database"""
     conn = None
     try:
+        logger.info(f"Tento connessione a {DB_CONFIG['host']}:{DB_CONFIG['port']} come {DB_CONFIG['user']}")
         conn = pymysql.connect(**DB_CONFIG)
         yield conn
     except Exception as e:
         logger.error(f"Errore connessione database: {e}")
-        raise HTTPException(status_code=500, detail="Errore di connessione al database")
+        raise HTTPException(status_code=500, detail=f"Errore di connessione al database: {e}")
     finally:
         if conn:
             conn.close()
@@ -111,19 +124,20 @@ def get_unemployment_data(request: UnemploymentRequest):
     """
     
     query = """
-        SELECT OBS_VALUE, TIME_PERIOD, `Seasonal adjustment`
+        SELECT OBS_VALUE, TIME_PERIOD, `Seasonal adjustment`, `Geopolitical entity (reporting)`
         FROM Data_set
-        WHERE `Geopolitical entity (reporting)` = %s
-          AND TIME_PERIOD BETWEEN %s AND %s
-          AND sex = %s
-          AND age = %s
-          AND `Unit of measure` = 'Percentage of population in the labour force'
-          AND `Seasonal adjustment` = 'Unadjusted data (i.e. neither seasonally adjusted nor calendar adjusted data)'
+        WHERE `Geopolitical entity (reporting)` IN (%s, %s)
+        AND TIME_PERIOD BETWEEN %s AND %s
+        AND sex = %s
+        AND age = %s
+        AND `Unit of measure` = 'Percentage of population in the labour force'
+        AND `Seasonal adjustment` = 'Unadjusted data (i.e. neither seasonally adjusted nor calendar adjusted data)'
         ORDER BY TIME_PERIOD
     """
-    
+
     params = [
-        request.paese,
+        request.country1,
+        request.country2,
         request.periodo_start,
         request.periodo_end,
         request.sex,
@@ -153,15 +167,15 @@ def get_unemployment_data(request: UnemploymentRequest):
             data_list = []
             values = []
             
-            for obs_value, time_period, seasonal_adj in results:
+            for obs_value, time_period, seasonal_adj, country in results:
                 try:
                     float_value = float(obs_value)
                     values.append(float_value)
-                    
                     data_list.append(UnemploymentData(
                         obs_value=float_value,
                         time_period=time_period,
-                        seasonal_adjustment=seasonal_adj
+                        seasonal_adjustment=seasonal_adj,
+                        country=country
                     ))
                 except (ValueError, TypeError) as e:
                     logger.warning(f"Valore non valido ignorato: {obs_value}, errore: {e}")
@@ -219,4 +233,4 @@ def get_available_countries():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8005)
+    uvicorn.run(app, host="0.0.0.0", port=8007)
