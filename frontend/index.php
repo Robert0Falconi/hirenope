@@ -203,35 +203,37 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           const ultimoPaeseA = datiPaeseA.slice(-1)[0];
           const ultimoPaeseB = datiPaeseB.slice(-1)[0];
 
-          // Calcola la media per ciascun paese
           function calcolaMedia(arr) {
             if (!arr.length) return "-";
             const somma = arr.reduce((acc, d) => acc + Number(d.obs_value), 0);
             return (somma / arr.length).toFixed(1);
           }
+
           const mediaA = calcolaMedia(datiPaeseA);
           const mediaB = calcolaMedia(datiPaeseB);
 
+          // Calcola la media per l'Unione Europea
+          const datiEU = (data.data || []).filter(d => d.country === "European Union - 27 countries (from 2020)");
+          const mediaEU = calcolaMedia(datiEU);
+
           // Aggiorna la UI
           const elA = document.querySelector(".display-1.paeseA");
-          if (elA) {
-            elA.textContent = `${mediaA}`;
-          }
+          if (elA) elA.textContent = `${mediaA}`;
 
           const elB = document.querySelector(".display-1.paeseB");
-          if (elB) {
-            elB.textContent = `${mediaB}`;
-          }
+          if (elB) elB.textContent = `${mediaB}`;
 
           // Mostra la media per ciascun paese
           const meanElA = document.querySelector(".media-paeseA");
-          if (meanElA) {
-            meanElA.innerHTML = `<span class="red-hn-accent">Media</span> ${paeseA}: <span class="red-hn-accent pe-1">${mediaA}</span>%`;
-          }
+          if (meanElA) meanElA.innerHTML = `<span class="red-hn-accent">Media</span> ${paeseA}: <span class="red-hn-accent pe-1">${mediaA}</span>%`;
+
           const meanElB = document.querySelector(".media-paeseB");
-          if (meanElB) {
-            meanElB.innerHTML = `<span class="red-hn-accent">Media</span> ${paeseB}: <span class="red-hn-accent pe-1">${mediaB}</span>%`;
-          }
+          if (meanElB) meanElB.innerHTML = `<span class="red-hn-accent">Media</span> ${paeseB}: <span class="red-hn-accent pe-1">${mediaB}</span>%`;
+
+          // Mostra la media dell'Unione Europea
+          const meanElEU = document.querySelector(".mediaEU");
+          if (meanElEU) meanElEU.textContent = mediaEU !== "-" ? `${mediaEU}%` : "-";
+
 
         } catch (err) {
           console.error("⚠️ Errore nella fetch:", err);
