@@ -5,7 +5,7 @@ st.title("Hello API Test with FastAPI")
 
 user_input = st.text_input("Enter a message to POST (create):")
 
-url = "http://localhost:8000/hello"
+url = "http://10.10.0.118:3306/hello"
 
 if st.button("Send (POST)"):
     if not user_input:
