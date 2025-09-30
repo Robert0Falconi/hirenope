@@ -36,7 +36,7 @@
 
     <!-- Messaggio step4 -->
     <div class="w-100 d-none" id="messaggio_step4">
-        <p class="h1 text-center open-sans-bold red-hn mt-3 mt-sm-0">Ecco i risultati del confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Unione Europea</span>.</p>
+        <p class="h1 text-center open-sans-bold red-hn mt-3 mt-sm-0">Ecco i risultati del confronto tra <span class="red-hn-accent paese1">Paese1</span> e <span class="red-hn-accent paese2">Paese2</span>.</p>
         <p class="text-center open-sans-regular red-hn mb-5 mt-3 mt-sm-5 px-2 px-sm-0">
             <!-- filtro sesso -->
             <span class="open-sans-regular" id="messaggio">I cittadini disoccupati</span>
@@ -80,38 +80,39 @@
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country1" name="country1" required>
                         <option value="" disabled selected>Paese A</option>
-                        <option value="European Union - 27 countries (from 2020)">Unione Europea</option>
-                        <option value="Euro area">Euro Area</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Bosnia and Herzegovina">Bosnia</option>
                         <option value="Belgium">Belgio</option>
                         <option value="Bulgaria">Bulgaria</option>
-                        <option value="Czechia">Repubblica Ceca</option>
-                        <option value="Denmark">Danimarca</option>
+                        <option value="Switzerland">Svizzera</option>
+                        <option value="Cyprus">Cipro</option>
+                        <option value="Czechia">Rep. Ceca</option>
                         <option value="Germany">Germania</option>
+                        <option value="Denmark">Danimarca</option>
+                        <option value="Euro area – 20 countries (from 2023)">Euro Area</option>
                         <option value="Estonia">Estonia</option>
-                        <option value="Ireland">Irlanda</option>
                         <option value="Greece">Grecia</option>
                         <option value="Spain">Spagna</option>
+                        <option value="Finland">Finlandia</option>
                         <option value="France">Francia</option>
                         <option value="Croatia">Croazia</option>
+                        <option value="Hungary">Ungheria</option>
+                        <option value="Ireland">Irlanda</option>
+                        <option value="Iceland">Islanda</option>
                         <option value="Italy">Italia</option>
-                        <option value="Cyprus">Cipro</option>
-                        <option value="Latvia">Lettonia</option>
                         <option value="Lithuania">Lituania</option>
                         <option value="Luxembourg">Lussemburgo</option>
-                        <option value="Hungary">Ungheria</option>
+                        <option value="Latvia">Lettonia</option>
                         <option value="Malta">Malta</option>
                         <option value="Netherlands">Paesi Bassi</option>
-                        <option value="Austria">Austria</option>
+                        <option value="Norway">Norvegia</option>
                         <option value="Poland">Polonia</option>
                         <option value="Portugal">Portogallo</option>
                         <option value="Romania">Romania</option>
+                        <option value="Sweden">Svezia</option>
                         <option value="Slovenia">Slovenia</option>
                         <option value="Slovakia">Slovacchia</option>
-                        <option value="Finland">Finlandia</option>
-                        <option value="Sweden">Svezia</option>
-                        <option value="Iceland">Islanda</option>
-                        <option value="Norway">Norvegia</option>
-                        <option value="Switzerland">Svizzera</option>
+                        <option value="Türkiye">Turchia</option>
                     </select>
                 </div>
             </div>
@@ -121,38 +122,39 @@
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country2" name="country2" required>
                         <option value="" disabled selected>Paese B</option>
-                        <option value="European Union">Unione Europea</option>
-                        <option value="Euro area">Euro Area</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Bosnia and Herzegovina">Bosnia</option>
                         <option value="Belgium">Belgio</option>
                         <option value="Bulgaria">Bulgaria</option>
-                        <option value="Czechia">Repubblica Ceca</option>
-                        <option value="Denmark">Danimarca</option>
+                        <option value="Switzerland">Svizzera</option>
+                        <option value="Cyprus">Cipro</option>
+                        <option value="Czechia">Rep. Ceca</option>
                         <option value="Germany">Germania</option>
+                        <option value="Denmark">Danimarca</option>
+                        <option value="Euro area – 20 countries (from 2023)">Euro Area</option>
                         <option value="Estonia">Estonia</option>
-                        <option value="Ireland">Irlanda</option>
                         <option value="Greece">Grecia</option>
                         <option value="Spain">Spagna</option>
+                        <option value="Finland">Finlandia</option>
                         <option value="France">Francia</option>
                         <option value="Croatia">Croazia</option>
+                        <option value="Hungary">Ungheria</option>
+                        <option value="Ireland">Irlanda</option>
+                        <option value="Iceland">Islanda</option>
                         <option value="Italy">Italia</option>
-                        <option value="Cyprus">Cipro</option>
-                        <option value="Latvia">Lettonia</option>
                         <option value="Lithuania">Lituania</option>
                         <option value="Luxembourg">Lussemburgo</option>
-                        <option value="Hungary">Ungheria</option>
+                        <option value="Latvia">Lettonia</option>
                         <option value="Malta">Malta</option>
                         <option value="Netherlands">Paesi Bassi</option>
-                        <option value="Austria">Austria</option>
+                        <option value="Norway">Norvegia</option>
                         <option value="Poland">Polonia</option>
                         <option value="Portugal">Portogallo</option>
                         <option value="Romania">Romania</option>
+                        <option value="Sweden">Svezia</option>
                         <option value="Slovenia">Slovenia</option>
                         <option value="Slovakia">Slovacchia</option>
-                        <option value="Finland">Finlandia</option>
-                        <option value="Sweden">Svezia</option>
-                        <option value="Iceland">Islanda</option>
-                        <option value="Norway">Norvegia</option>
-                        <option value="Switzerland">Svizzera</option>
+                        <option value="Türkiye">Turchia</option>
                     </select>
                 </div>
             </div>
@@ -197,9 +199,11 @@
                     <div class="select-wrapper">
                         <select class="form-select" id="anno_step2" name="anno_step2" required="">
                             <option value="" disabled="" selected="">Anno</option>
-                            <option value="2020">2020</option>
-                            <option value="2021">2021</option>
-                            <option value="2022">2022</option>
+                            <?php
+                            for ($anno = 1983; $anno <= 2025; $anno++) {
+                                echo "<option value=\"$anno\">$anno</option>";
+                            }
+                            ?>
                         </select>
                     </div>
                 </div>
@@ -223,9 +227,11 @@
                     <div class="select-wrapper">
                         <select class="form-select" id="anno_start_step2" name="anno_start_step2" required="">
                             <option value="" disabled="" selected="">Anno</option>
-                            <option value="2020">2020</option>
-                            <option value="2021">2021</option>
-                            <option value="2022">2022</option>
+                            <?php
+                            for ($anno = 1983; $anno <= 2025; $anno++) {
+                                echo "<option value=\"$anno\">$anno</option>";
+                            }
+                            ?>
                         </select>
                     </div>
 

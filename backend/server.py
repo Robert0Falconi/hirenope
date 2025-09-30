@@ -123,29 +123,29 @@ def get_unemployment_data(request: UnemploymentRequest):
     - **age**: Fascia d'età (Y_LT25/Y25-74/TOTAL)
     """
     
-        EU_COUNTRY = "European Union - 27 countries (from 2020)"
+    EU_COUNTRY = "European Union - 27 countries (from 2020)"
 
-        query = """
-            SELECT OBS_VALUE, TIME_PERIOD, `Seasonal adjustment`, `Geopolitical entity (reporting)`
-            FROM Data_set
-            WHERE `Geopolitical entity (reporting)` IN (%s, %s, %s)
-            AND TIME_PERIOD BETWEEN %s AND %s
-            AND sex = %s
-            AND age = %s
-            AND `Unit of measure` = 'Percentage of population in the labour force'
-            AND `Seasonal adjustment` = 'Unadjusted data (i.e. neither seasonally adjusted nor calendar adjusted data)'
-            ORDER BY TIME_PERIOD
-        """
+    query = """
+        SELECT OBS_VALUE, TIME_PERIOD, `Seasonal adjustment`, `Geopolitical entity (reporting)`
+        FROM Data_set
+        WHERE `Geopolitical entity (reporting)` IN (%s, %s, %s)
+        AND TIME_PERIOD BETWEEN %s AND %s
+        AND sex = %s
+        AND age = %s
+        AND `Unit of measure` = 'Percentage of population in the labour force'
+        AND `Seasonal adjustment` = 'Unadjusted data (i.e. neither seasonally adjusted nor calendar adjusted data)'
+        ORDER BY TIME_PERIOD
+    """
 
-        params = [
-            request.country1,
-            request.country2,
-            EU_COUNTRY,
-            request.periodo_start,
-            request.periodo_end,
-            request.sex,
-            request.age
-        ]
+    params = [
+        request.country1,
+        request.country2,
+        EU_COUNTRY,
+        request.periodo_start,
+        request.periodo_end,
+        request.sex,
+        request.age
+    ]
     
     try:
         with get_db_connection() as conn:
@@ -236,4 +236,4 @@ def get_available_countries():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8007)
+    uvicorn.run(app, host="0.0.0.0", port=8008)

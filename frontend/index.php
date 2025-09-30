@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     "end_month" => $_POST["end_month"] ?? ""
   ];
 
-  $url = "http://10.10.0.129:8008/unemployment-data";
+  $url = "http://10.10.0.129:8011/unemployment-data";
 
   $options = [
     "http" => [
@@ -161,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         };
 
         try {
-          const url = "http://10.10.0.129:8008/unemployment-data";
+          const url = "http://10.10.0.129:8011/unemployment-data";
           console.log("🌐 Chiamata fetch a:", url);
 
           const resp = await fetch(url, {
@@ -190,8 +190,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           document.querySelector("#messaggio_step4")?.classList.remove("d-none");
           document.getElementById("messaggio_iniziale")?.classList.add("d-none");
 
-          document.querySelectorAll(".paese1").forEach(n => n.textContent = paeseA);
-          document.querySelectorAll(".paese2").forEach(n => n.textContent = paeseB);
           document.querySelectorAll(".periodo_start").forEach(n => n.textContent = periodo_start);
           document.querySelectorAll(".periodo_end").forEach(n => n.textContent = periodo_end);
 
@@ -230,9 +228,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           const meanElB = document.querySelector(".media-paeseB");
           if (meanElB) meanElB.innerHTML = `<span class="red-hn-accent">Media</span> ${paeseB}: <span class="red-hn-accent pe-1">${mediaB}</span>%`;
 
+
           // Mostra la media dell'Unione Europea
           const meanElEU = document.querySelector(".mediaEU");
-          if (meanElEU) meanElEU.textContent = mediaEU !== "-" ? `${mediaEU}%` : "-";
+          if (meanElEU) meanElEU.textContent = mediaEU !== "-" ? `${mediaEU}` : "-";
 
 
         } catch (err) {
