@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 # Configurazione database
 DB_CONFIG = {
-    "host": "127.0.0.1",
+    "host": "database",
     "port": 3306,
     "user": "root",
     "password": "bimbiDeCarly_yeah",

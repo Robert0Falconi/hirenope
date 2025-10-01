@@ -44,12 +44,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="/frontend/assets/img/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico" />
 
   <!-- Bootstrap CSS v5.3.2 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
-  <link rel="stylesheet" href="/frontend/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
 
   <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,16 +61,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
   <!-- JavaScript -->
-  <script src="/frontend/assets/js/inactive-btn.js" defer></script>
-  <script src="/frontend/assets/js/form.js" defer></script>
-  <script src="/frontend/assets/js/filtri.js" defer></script>
+  <script src="/assets/js/inactive-btn.js" defer></script>
+  <script src="/assets/js/form.js" defer></script>
+  <script src="/assets/js/filtri.js" defer></script>
 
 </head>
 
 <body>
   <div class="bg-sky py-xxl-3 py-md-5">
     <div class="w-100">
-      <a href="/frontend/index.php"><img src="/frontend/assets/img/HireNope_Logo.png" alt="HireNope Logo" class="logo"></a>
+      <a href="/index.php"><img src="/assets/img/HireNope_Logo.png" alt="HireNope Logo" class="logo"></a>
     </div>
     <div class="container d-flex justify-content-center" style="min-height: 70vh;">
       <div class="row justify-content-center position-relative">

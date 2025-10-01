@@ -65,7 +65,7 @@
 
         <p class="h4 text-center open-sans-bold red-hn my-5"><span class="red-hn-accent">Media europea</span> nello stesso periodo: <span class="red-hn-accent pe-1 mediaEU">-</span>%</p>
 
-        <a class="btn wave-btn2 mt-5 px-4 py-2 text-white open-sans-regular d-block mx-auto mb-5 mb-sm-0" href="" style="width: fit-content;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Confronta&nbsp;ancora <img class="d-flex w-20px ms-2" src="/frontend/assets/icons/rotate.svg"></span></a>
+        <a class="btn wave-btn2 mt-5 px-4 py-2 text-white open-sans-regular d-block mx-auto mb-5 mb-sm-0" href="" style="width: fit-content;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Confronta&nbsp;ancora <img class="d-flex w-20px ms-2" src="/assets/icons/rotate.svg"></span></a>
     </div>
 
 </div>
@@ -249,10 +249,10 @@
                     <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5 active" href="#" id="tutti" value="T">Tutti</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="uomini" value="M"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/mars.svg">Uomini</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="uomini" value="M"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/assets/icons/mars.svg">Uomini</div>
                 </div>
                 <div class="col-4 col-md-3 px-1 px-sm-2">
-                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="donne" value="F"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/frontend/assets/icons/venus.svg">Donne</div>
+                    <div class="btn option-btn1riga px-4 py-2 open-sans-regular d-flex justify-content-center rounded-5" href="#" id="donne" value="F"><img class="d-flex w-20px me-1 me-sm-2 filtro-hn" src="/assets/icons/venus.svg">Donne</div>
                 </div>
             </div>
             <div class="row container align-items-center mt-4 mx-auto">
@@ -284,10 +284,10 @@
 
 
         <!-- Avanti -->
-        <a id="nextStepButton" class="btn-inactive btn wave-btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a>
+        <a id="nextStepButton" class="btn-inactive btn wave-btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/assets/icons/arrow.svg"></span></a>
 
         <!-- Avanti (finale)-->
-        <!-- <a id="lastStepButton" type="submit" class="btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/frontend/assets/icons/arrow.svg"></span></a> -->
+        <!-- <a id="lastStepButton" type="submit" class="btn mb-5 mb-sm-0 mt-3 mt-sm-5 px-4 py-2 text-white open-sans-regular d-flex justify-content-space-between" href="#" style="width: 180px;"><span class="d-flex justify-content-space-between w-100" style="filter: brightness(0) invert(1);">Avanti <img class="d-flex rotate-next w-10px" src="/assets/icons/arrow.svg"></span></a> -->
 
 
     </form>

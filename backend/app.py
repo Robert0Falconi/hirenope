@@ -126,6 +126,6 @@ def get_unemployment_rate():
     }), 200
 
 if __name__ == "__main__":
-    host = os.getenv("API_HOST", "127.0.0.1")
+    host = os.getenv("API_HOST", "database")
     port = int(os.getenv("API_PORT", 5001))
     app.run(host=host, port=port, debug=True)
