@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     "end_month" => $_POST["end_month"] ?? ""
   ];
 
-  $url = "http://10.10.0.129:8007/unemployment-data";
+  $url = "http://10.10.0.129:8001/unemployment-data";
 
   $options = [
     "http" => [
@@ -161,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         };
 
         try {
-          const url = "http://10.10.0.129:8007/unemployment-data";
+          const url = "http://10.10.0.129:8001/unemployment-data";
           console.log("🌐 Chiamata fetch a:", url);
 
           const resp = await fetch(url, {
