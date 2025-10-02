@@ -91,7 +91,7 @@
                 <!-- Paese B -->
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country2" name="country2" required>
-                        <option value="" disabled selected>Paese A</option>
+                        <option value="" disabled selected>Paese B</option>
                         <?php foreach ($paesi as $valore => $nome): ?>
                             <option value="<?= htmlspecialchars($valore) ?>"><?= htmlspecialchars($nome) ?></option>
                         <?php endforeach; ?>
