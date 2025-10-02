@@ -18,7 +18,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 # Inizio Schemas
 class UnemploymentRequest(BaseModel):
     country1: str
@@ -48,21 +47,17 @@ class UnemploymentRequest(BaseModel):
             raise ValueError("Il formato del periodo deve essere AAAA-MM")
         return v
 
-
 class UnemploymentData(BaseModel):
     obs_value: float
     time_period: str
     seasonal_adjustment: str
     country: str
 
-
 class UnemploymentResponse(BaseModel):
     success: bool
     data: List[UnemploymentData]
     statistics: Dict[str, Any]
     query_params: UnemploymentRequest
-
-
 # Fine Schemas
 
 # Inizio Database
@@ -77,7 +72,6 @@ DB_CONFIG = {
     "database": os.getenv("DB_NAME", ""),
     "charset": os.getenv("DB_CHARSET", "utf8mb4"),
 }
-
 
 @contextmanager
 def get_db_connection():
@@ -97,8 +91,6 @@ def get_db_connection():
     finally:
         if conn:
             conn.close()
-
-
 # Fine Database
 
 
@@ -115,7 +107,6 @@ def root():
         },
     }
 
-
 @app.get("/health")
 def health_check():
     """Controllo stato dell'API e connessione database"""
@@ -129,7 +120,6 @@ def health_check():
     except Exception as e:
         logger.error(f"Health check fallito: {e}")
         raise HTTPException(status_code=503, detail="Servizio non disponibile")
-
 
 @app.post("/unemployment-data", response_model=UnemploymentResponse)
 def get_unemployment_data(request: UnemploymentRequest):
@@ -237,7 +227,6 @@ def get_unemployment_data(request: UnemploymentRequest):
             status_code=500, detail=f"Errore interno del server: {str(e)}"
         )
 
-
 @app.get("/countries")
 def get_available_countries():
     """Ottieni la lista dei paesi disponibili nel database"""
@@ -257,8 +246,6 @@ def get_available_countries():
     except Exception as e:
         logger.error(f"Errore nel recupero dei paesi: {e}")
         raise HTTPException(status_code=500, detail="Errore nel recupero dei paesi")
-
-
 # Fine Routes
 
 if __name__ == "__main__":
