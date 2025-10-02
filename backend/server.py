@@ -17,20 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configurazione logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-# Configurazione database
-DB_CONFIG = {
-    "host": "database",
-    "port": 3306,
-    "user": "root",
-    "password": "bimbiDeCarly_yeah",
-    "database": "hirenope_db",
-    "charset": "utf8mb4"
-}
-
+# Inzio Schemas
 class UnemploymentRequest(BaseModel):
     country1: str
     country2: str
@@ -69,6 +56,20 @@ class UnemploymentResponse(BaseModel):
     data: List[UnemploymentData]
     statistics: Dict[str, Any]
     query_params: UnemploymentRequest
+# Fine Schemas
+
+# Inizio Database
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+DB_CONFIG = {
+    "host": "database",
+    "port": 3306,
+    "user": "root",
+    "password": "bimbiDeCarly_yeah",
+    "database": "hirenope_db",
+    "charset": "utf8mb4"
+}
 
 @contextmanager
 def get_db_connection():
@@ -84,7 +85,9 @@ def get_db_connection():
     finally:
         if conn:
             conn.close()
+# Fine Database
 
+# Inizio Routes
 @app.get("/")
 def root():
     """Endpoint di benvenuto"""
@@ -209,7 +212,6 @@ def get_unemployment_data(request: UnemploymentRequest):
             detail=f"Errore interno del server: {str(e)}"
         )
 
-# Endpoint aggiuntivo per ottenere i paesi disponibili
 @app.get("/countries")
 def get_available_countries():
     """Ottieni la lista dei paesi disponibili nel database"""
@@ -233,6 +235,7 @@ def get_available_countries():
     except Exception as e:
         logger.error(f"Errore nel recupero dei paesi: {e}")
         raise HTTPException(status_code=500, detail="Errore nel recupero dei paesi")
+# Fine Routes
 
 if __name__ == "__main__":
     import uvicorn
