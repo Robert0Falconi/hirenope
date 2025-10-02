@@ -20,7 +20,7 @@ services:
     build:
       context: ./backend
     container_name: backend
-    command: uvicorn server:app --host 0.0.0.0 --port 8001 --reload
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
     volumes:
       - ./backend:/app
     ports:
@@ -31,7 +31,6 @@ services:
       - .env
     networks:
       - hirenope_network
-
 
   # FRONTEND (PHP built-in server)
   frontend:
