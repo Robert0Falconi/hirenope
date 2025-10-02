@@ -80,39 +80,9 @@
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country1" name="country1" required>
                         <option value="" disabled selected>Paese A</option>
-                        <option value="Austria">Austria</option>
-                        <option value="Bosnia and Herzegovina">Bosnia</option>
-                        <option value="Belgium">Belgio</option>
-                        <option value="Bulgaria">Bulgaria</option>
-                        <option value="Switzerland">Svizzera</option>
-                        <option value="Cyprus">Cipro</option>
-                        <option value="Czechia">Rep. Ceca</option>
-                        <option value="Germany">Germania</option>
-                        <option value="Denmark">Danimarca</option>
-                        <option value="Euro area – 20 countries (from 2023)">Euro Area</option>
-                        <option value="Estonia">Estonia</option>
-                        <option value="Greece">Grecia</option>
-                        <option value="Spain">Spagna</option>
-                        <option value="Finland">Finlandia</option>
-                        <option value="France">Francia</option>
-                        <option value="Croatia">Croazia</option>
-                        <option value="Hungary">Ungheria</option>
-                        <option value="Ireland">Irlanda</option>
-                        <option value="Iceland">Islanda</option>
-                        <option value="Italy">Italia</option>
-                        <option value="Lithuania">Lituania</option>
-                        <option value="Luxembourg">Lussemburgo</option>
-                        <option value="Latvia">Lettonia</option>
-                        <option value="Malta">Malta</option>
-                        <option value="Netherlands">Paesi Bassi</option>
-                        <option value="Norway">Norvegia</option>
-                        <option value="Poland">Polonia</option>
-                        <option value="Portugal">Portogallo</option>
-                        <option value="Romania">Romania</option>
-                        <option value="Sweden">Svezia</option>
-                        <option value="Slovenia">Slovenia</option>
-                        <option value="Slovakia">Slovacchia</option>
-                        <option value="Türkiye">Turchia</option>
+                        <?php foreach ($paesi as $valore => $nome): ?>
+                            <option value="<?= htmlspecialchars($valore) ?>"><?= htmlspecialchars($nome) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
             </div>
@@ -121,40 +91,10 @@
                 <!-- Paese B -->
                 <div class="mb-3 select-wrapper">
                     <select class="form-select" id="country2" name="country2" required>
-                        <option value="" disabled selected>Paese B</option>
-                        <option value="Austria">Austria</option>
-                        <option value="Bosnia and Herzegovina">Bosnia</option>
-                        <option value="Belgium">Belgio</option>
-                        <option value="Bulgaria">Bulgaria</option>
-                        <option value="Switzerland">Svizzera</option>
-                        <option value="Cyprus">Cipro</option>
-                        <option value="Czechia">Rep. Ceca</option>
-                        <option value="Germany">Germania</option>
-                        <option value="Denmark">Danimarca</option>
-                        <option value="Euro area – 20 countries (from 2023)">Euro Area</option>
-                        <option value="Estonia">Estonia</option>
-                        <option value="Greece">Grecia</option>
-                        <option value="Spain">Spagna</option>
-                        <option value="Finland">Finlandia</option>
-                        <option value="France">Francia</option>
-                        <option value="Croatia">Croazia</option>
-                        <option value="Hungary">Ungheria</option>
-                        <option value="Ireland">Irlanda</option>
-                        <option value="Iceland">Islanda</option>
-                        <option value="Italy">Italia</option>
-                        <option value="Lithuania">Lituania</option>
-                        <option value="Luxembourg">Lussemburgo</option>
-                        <option value="Latvia">Lettonia</option>
-                        <option value="Malta">Malta</option>
-                        <option value="Netherlands">Paesi Bassi</option>
-                        <option value="Norway">Norvegia</option>
-                        <option value="Poland">Polonia</option>
-                        <option value="Portugal">Portogallo</option>
-                        <option value="Romania">Romania</option>
-                        <option value="Sweden">Svezia</option>
-                        <option value="Slovenia">Slovenia</option>
-                        <option value="Slovakia">Slovacchia</option>
-                        <option value="Türkiye">Turchia</option>
+                        <option value="" disabled selected>Paese A</option>
+                        <?php foreach ($paesi as $valore => $nome): ?>
+                            <option value="<?= htmlspecialchars($valore) ?>"><?= htmlspecialchars($nome) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
             </div>
@@ -173,7 +113,6 @@
                             <option value="" disabled="" selected="">Mese</option>
                             <!-- var mesiMap -->
                             <?php
-
                             $mesiMap = [
                                 "Gennaio" => 1,
                                 "Febbraio" => 2,
@@ -188,11 +127,9 @@
                                 "Novembre" => 11,
                                 "Dicembre" => 12,
                             ];
-
                             foreach (array_keys($mesiMap) as $mese) {
                                 echo "<option value=\"$mese\">$mese</option>";
                             } ?>
-
                         </select>
                     </div>
 
@@ -214,13 +151,11 @@
                     <div class="select-wrapper">
                         <select class="form-select" id="mese_start_step2" name="mese_start_step2" required="">
                             <option value="" disabled="" selected="">Mese</option>
-
                             <!-- var mesiMap -->
                             <?php
                             foreach (array_keys($mesiMap) as $mese) {
                                 echo "<option value=\"$mese\">$mese</option>";
                             } ?>
-
                         </select>
                     </div>
 

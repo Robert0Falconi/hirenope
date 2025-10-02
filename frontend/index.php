@@ -74,6 +74,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
     <div class="container d-flex justify-content-center" style="min-height: 70vh;">
       <div class="row justify-content-center position-relative">
+        <!-- Array -->
+        <?php include __DIR__ . '/array/array.php'; ?>
+        <!-- Main -->
         <?php include __DIR__ . '/views/main.php'; ?>
       </div>
     </div>
