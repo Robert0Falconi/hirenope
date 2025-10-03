@@ -70,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
   <div class="bg-sky py-xxl-3 py-md-5">
     <div class="w-100">
-      <a href="/index.php"><img src="/assets/img/HireNope_Logo.png" alt="HireNope Logo" class="logo"></a>
+      <a href="/"><img src="/assets/img/HireNope_Logo.png" alt="HireNope Logo" class="logo"></a>
     </div>
     <div class="container d-flex justify-content-center" style="min-height: 70vh;">
       <div class="row justify-content-center position-relative">

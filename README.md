@@ -1,4 +1,4 @@
-# HireNope v1.3.2
+# HireNope v1.3.3
 # HireNope è un'applicazione web che raccoglie ed elabora i dati provenienti da Eurostat relativi al tasso di disoccupazione (%) nei vari Paesi europei.
 # Il sistema consente di effettuare confronti e visualizzazioni interattive basate su:
 # - periodi temporali
