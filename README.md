@@ -52,7 +52,7 @@ L’obiettivo è fornire uno strumento chiaro, intuitivo e aggiornato per analiz
 
 ---
 
-## Manuale Amministrazion
+## Manuale Amministrazione
 
 ### Collegamento al repository Git
 Se Git non è già installato sul tuo sistema, scaricalo e installalo seguendo le istruzioni ufficiali: [Git Downloads](https://git-scm.com/downloads).  
@@ -62,7 +62,7 @@ git clone https://github.com/eurix-progettomarconi/hirenope.git
 ```
 
 ### Scaricamento dati Eurostat
-- Apri il link al dataset Eurostat: [Eurostat - Disoccupazione](https://ec.europa.eu/eurostat/web/lfs/data/database)
+- Apri il link al dataset Eurostat: [Eurostat - Disoccupazione](https://ec.europa.eu/eurostat/databrowser/view/UNE_RT_M__custom_7680578/bookmark/table?lang=en&bookmarkId=2feeff57-57c9-4278-a50b-7e2279d699c2&c=1696497606157)
 - Clicca su **Download** a destra della tabella.
 - Seleziona i seguenti parametri:
   - File format: SDMX-CSV 2.0 (csv)  
@@ -118,7 +118,7 @@ docker-compose down
   - Seleziona **CSV - Import from CSV file(s)** e clicca **Next**.
   - In **Input Files**, clicca **Browse**, seleziona il file CSV Eurostat e clicca **Next**.
   - Procedi con **Proceed** e attendi l’importazione dei dati.
-  - Rinominare la tabella importata in `data_set`.
+  - Rinominare la tabella importata `data_set`.
 
 ### Avvio dell’applicazione HireNope
 - Apri il browser e naviga su: [http://0.0.0.0:8000/](http://0.0.0.0:8000/)  
