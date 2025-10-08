@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="#"><img src="https://raw.githubusercontent.com/Robert0Falconi/hirenope/frontend/assets/img/HireNope_Logo.png" alt="HireNope" width="200"></a>
+  <a href="#"><img src="https://github.com/eurix-progettomarconi/hirenope/blob/main/frontend/assets/img/HireNope_Logo.png" alt="HireNope" width="200"></a>
 </p>
 <p align="center">
     <em>HireNope v1.3.3 - Analisi del tasso di disoccupazione in Europa basata su dati Eurostat</em>
