@@ -63,8 +63,3 @@ L’obiettivo è fornire uno strumento chiaro, intuitivo e aggiornato per analiz
 
 © 2025 – HireNope  
 Tutti i diritti riservati. Nessuna parte di questo progetto può essere riprodotta, distribuita o utilizzata per scopi commerciali senza l’autorizzazione scritta degli autori.
-
----
-
-**Documentazione:** <a href="#">https://github.com/Robert0Falconi/hirenope</a>  
-**Codice sorgente:** <a href="#">https://github.com/Robert0Falconi/hirenope</a>
