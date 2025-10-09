@@ -1,7 +1,6 @@
 import httpx
 import logging
-from typing import Dict, List, Optional
-from datetime import datetime
+from typing import Dict, List
 
 logger = logging.getLogger(__name__)
 
@@ -62,7 +61,7 @@ class EurostatService:
                 response.raise_for_status()
                 
                 data = response.json()
-                logger.info(f"Dati ricevuti da Eurostat")
+                logger.info("Dati ricevuti da Eurostat")
                 
                 # Filtra i dati per i paesi richiesti
                 return self._parse_and_filter_eurostat_response(
@@ -194,7 +193,6 @@ class EurostatService:
         
         # Mappa codici a labels
         geo_labels = geo_cat.get("label", {})
-        time_labels = time_cat.get("label", {})
         
         # Mappa indici a codici
         unit_idx_map = {v: k for k, v in unit_cat.get("index", {}).items()}
