@@ -5,3 +5,4 @@ __pycache__/
 db_data/
 db/
 AmbienteVirtuale311/
+.DS_Store
