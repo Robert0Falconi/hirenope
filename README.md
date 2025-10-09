@@ -1,7 +1,7 @@
 
 <p align="center">
   <a href="#"><img src="https://github.com/eurix-progettomarconi/hirenope/blob/main/frontend/assets/img/HireNope_Logo.png" alt="HireNope" width="200">
-  <!-- <img src="frontend/assets/img/HireNope_Logo.png" alt="HireNope" width="200"> -->
+  <!-- <img src="frontend/assets/img/HireNope_Logo.png" alt="HireNope" width="150"> -->
   </a>
 </p>
 <p align="center">
