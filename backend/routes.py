@@ -1,132 +1,128 @@
 from fastapi import APIRouter, HTTPException
-from database import get_db_connection, logger
 from schemas import UnemploymentRequest, UnemploymentResponse, UnemploymentData
-from typing import List
+from eurostat_service import EurostatService
+import logging
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
+
+eurostat_service = EurostatService()
 
 @router.get("/")
 def root():
     return {
-        "message": "Unemployment Data API",
-        "version": "1.0.0",
+        "message": "Unemployment Data API - Eurostat Edition",
+        "version": "2.0.0",
+        "data_source": "Eurostat API",
         "endpoints": {
-            "POST /unemployment-data": "Ottieni dati sulla disoccupazione",
+            "POST /unemployment-data": "Ottieni dati sulla disoccupazione da Eurostat",
             "GET /health": "Controllo stato dell'API",
+            "GET /countries": "Lista paesi disponibili"
         },
     }
 
 @router.get("/health")
 def health_check():
-    try:
-        with get_db_connection() as conn:
-            cursor = conn.cursor()
-            cursor.execute("SELECT 1")
-            cursor.fetchone()
-            cursor.close()
-        return {"status": "healthy", "database": "connected"}
-    except Exception as e:
-        logger.error(f"Health check fallito: {e}")
-        raise HTTPException(status_code=503, detail="Servizio non disponibile")
+    return {
+        "status": "healthy",
+        "data_source": "Eurostat API",
+        "api_url": "https://ec.europa.eu/eurostat/api"
+    }
 
 @router.post("/unemployment-data", response_model=UnemploymentResponse)
-def get_unemployment_data(request: UnemploymentRequest):
-    EU_COUNTRY = "European Union - 27 countries (from 2020)"
-
-    query = """
-        SELECT OBS_VALUE, TIME_PERIOD, `Seasonal adjustment`, `Geopolitical entity (reporting)`
-        FROM data_set
-        WHERE `Geopolitical entity (reporting)` IN (%s, %s, %s)
-        AND TIME_PERIOD BETWEEN %s AND %s
-        AND sex = %s
-        AND age = %s
-        AND `Unit of measure` = 'Percentage of population in the labour force'
-        AND `Seasonal adjustment` = 'Unadjusted data (i.e. neither seasonally adjusted nor calendar adjusted data)'
-        ORDER BY TIME_PERIOD
+async def get_unemployment_data(request: UnemploymentRequest):
     """
-
-    params = [
-        request.country1,
-        request.country2,
-        EU_COUNTRY,
-        request.periodo_start,
-        request.periodo_end,
-        request.sex,
-        request.age,
-    ]
-
+    Recupera i dati di disoccupazione dall'API Eurostat
+    """
     try:
-        with get_db_connection() as conn:
-            cursor = conn.cursor()
-            cursor.execute(query, params)
-            results = cursor.fetchall()
-            cursor.close()
-
-            if not results:
-                logger.info(f"Nessun dato trovato per i parametri: {request.dict()}")
-                return UnemploymentResponse(
-                    success=False,
-                    data=[],
-                    statistics={
-                        "count": 0,
-                        "message": "Nessun dato trovato per il periodo specificato",
-                    },
-                    query_params=request,
-                )
-
-            data_list = []
-            values = []
-
-            for obs_value, time_period, seasonal_adj, country in results:
-                try:
-                    float_value = float(obs_value)
-                    values.append(float_value)
-                    data_list.append(
-                        UnemploymentData(
-                            obs_value=float_value,
-                            time_period=time_period,
-                            seasonal_adjustment=seasonal_adj,
-                            country=country,
-                        )
-                    )
-                except (ValueError, TypeError) as e:
-                    logger.warning(f"Valore non valido ignorato: {obs_value}, errore: {e}")
-                    continue
-
-            statistics = (
-                {"count": len(values), "media": round(sum(values) / len(values), 2)}
-                if values
-                else {"count": 0, "message": "Nessun valore numerico valido trovato"}
-            )
-
-            logger.info(f"Query eseguita con successo. {len(data_list)} record trovati.")
-
+        logger.info(f"Richiesta dati per: {request.country1}, {request.country2}")
+        
+        # Chiamata al servizio Eurostat
+        raw_data = await eurostat_service.fetch_unemployment_data(
+            country1=request.country1,
+            country2=request.country2,
+            periodo_start=request.periodo_start,
+            periodo_end=request.periodo_end,
+            sex=request.sex,
+            age=request.age
+        )
+        
+        if not raw_data:
+            logger.info(f"Nessun dato trovato per i parametri: {request.dict()}")
             return UnemploymentResponse(
-                success=True,
-                data=data_list,
-                statistics=statistics,
+                success=False,
+                data=[],
+                statistics={
+                    "count": 0,
+                    "message": "Nessun dato trovato per il periodo specificato",
+                },
                 query_params=request,
             )
-
+        
+        # Converti in oggetti UnemploymentData
+        data_list = []
+        values = []
+        
+        for item in raw_data:
+            try:
+                data_list.append(
+                    UnemploymentData(
+                        obs_value=item["obs_value"],
+                        time_period=item["time_period"],
+                        seasonal_adjustment=item["seasonal_adjustment"],
+                        country=item["country"]
+                    )
+                )
+                values.append(item["obs_value"])
+            except (ValueError, TypeError, KeyError) as e:
+                logger.warning(f"Valore non valido ignorato: {item}, errore: {e}")
+                continue
+        
+        # Calcola statistiche
+        statistics = (
+            {
+                "count": len(values),
+                "media": round(sum(values) / len(values), 2),
+                "min": round(min(values), 2),
+                "max": round(max(values), 2)
+            }
+            if values
+            else {"count": 0, "message": "Nessun valore numerico valido trovato"}
+        )
+        
+        logger.info(f"Dati recuperati con successo. {len(data_list)} record trovati.")
+        
+        return UnemploymentResponse(
+            success=True,
+            data=data_list,
+            statistics=statistics,
+            query_params=request,
+        )
+        
     except Exception as e:
-        logger.error(f"Errore durante l'esecuzione della query: {e}")
-        raise HTTPException(status_code=500, detail=f"Errore interno del server: {str(e)}")
+        logger.error(f"Errore durante il recupero dei dati: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Errore nel recupero dei dati da Eurostat: {str(e)}"
+        )
 
 @router.get("/countries")
 def get_available_countries():
-    query = "SELECT DISTINCT `Geopolitical entity (reporting)` FROM data_set ORDER BY `Geopolitical entity (reporting)`"
-
-    try:
-        with get_db_connection() as conn:
-            cursor = conn.cursor()
-            cursor.execute(query)
-            results = cursor.fetchall()
-            cursor.close()
-
-            countries = [result[0] for result in results if result[0]]
-
-            return {"success": True, "countries": countries, "count": len(countries)}
-
-    except Exception as e:
-        logger.error(f"Errore nel recupero dei paesi: {e}")
-        raise HTTPException(status_code=500, detail="Errore nel recupero dei paesi")
+    """
+    Restituisce la lista dei paesi EU disponibili
+    """
+    countries = [
+        "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus",
+        "Czech Republic", "Denmark", "Estonia", "Finland", "France",
+        "Germany", "Greece", "Hungary", "Ireland", "Italy",
+        "Latvia", "Lithuania", "Luxembourg", "Malta", "Netherlands",
+        "Poland", "Portugal", "Romania", "Slovakia", "Slovenia",
+        "Spain", "Sweden"
+    ]
+    
+    return {
+        "success": True,
+        "countries": sorted(countries),
+        "count": len(countries),
+        "note": "EU27 countries (from 2020)"
+    }
