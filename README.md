@@ -3,7 +3,7 @@
   <a href="#"><img src="https://github.com/eurix-progettomarconi/hirenope/blob/main/frontend/assets/img/HireNope_Logo.png" alt="HireNope" width="200"></a>
 </p>
 <p align="center">
-    <em>HireNope v1.3.3 - Analisi del tasso di disoccupazione in Europa basata su dati Eurostat</em>
+    <em>HireNope v1.4 - Analisi del tasso di disoccupazione in Europa basata su dati Eurostat</em>
 </p>
 <p align="center">
 <a href="#"><img src="https://img.shields.io/badge/version-1.3.3-blue" alt="Version"></a>
@@ -61,14 +61,6 @@ Apri il terminale VSCode e digita il comando:
 git clone https://github.com/eurix-progettomarconi/hirenope.git
 ```
 
-### Scaricamento dati Eurostat
-- Apri il link al dataset Eurostat: [Eurostat - Disoccupazione](https://ec.europa.eu/eurostat/databrowser/view/UNE_RT_M__custom_7680578/bookmark/table?lang=en&bookmarkId=2feeff57-57c9-4278-a50b-7e2279d699c2&c=1696497606157)
-- Clicca su **Download** a destra della tabella.
-- Seleziona i seguenti parametri:
-  - File format: SDMX-CSV 2.0 (csv)  
-  - Data scope: Full dataset
-- Scarica ed estrai il file CSV.
-
 ### Installazione di Docker
 - Visita: [Docker Desktop](https://www.docker.com/products/docker-desktop)
 - Scarica e installa Docker Desktop per il tuo sistema operativo.
@@ -93,32 +85,6 @@ docker-compose up
 docker-compose down
 ```
 
-### Installazione e configurazione di DBeaver
-**Installazione:**
-- Vai su [DBeaver Download](https://dbeaver.io/download/)
-- Scarica la versione Community per il tuo sistema operativo.
-- Installa e avvia DBeaver.
-
-**Configurazione connessione al database:**
-- Nella schermata principale, clicca su **New Database Connection**.
-- Seleziona **MySQL** come tipo di database.
-- Inserisci:
-  - Server Host: `localhost`  
-  - Username: `root`  
-  - Password: prelevata dal file `docker-compose.yml` (MYSQL_ROOT_PASSWORD)
-- Vai su **Driver Properties** e modifica la riga `allowPublicKeyRetrieval` impostando il valore su `TRUE`.
-- Clicca su **OK** per completare la connessione.
-
-**Importazione dati CSV:**
-- Seleziona la connessione appena creata.
-- Click destro su **New Table → Import Data**
-- Nel caso in cui il Database NON si dovesse creare in automatico:
-  - Click destro su **Databases → Create New Database**, assegna un nome e clicca **OK**.
-  - Click destro sul nuovo database → **Import Data**.
-  - Seleziona **CSV - Import from CSV file(s)** e clicca **Next**.
-  - In **Input Files**, clicca **Browse**, seleziona il file CSV Eurostat e clicca **Next**.
-  - Procedi con **Proceed** e attendi l’importazione dei dati.
-  - Rinominare la tabella importata `data_set`.
 
 ### Avvio dell’applicazione HireNope
 - Apri il browser e naviga su: [http://0.0.0.0:8000/](http://0.0.0.0:8000/)  
