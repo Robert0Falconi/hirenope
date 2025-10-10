@@ -78,6 +78,12 @@ docker --version
 ```bash
 docker-compose up --build
 ```
+Qualora non funzionasse, digitare:
+```bash
+nano ~/.docker/config.json
+```
+a questo punto cambiare "desktop" con "" nel nano e riprovare con il --build.
+
 - Se le immagini sono già presenti e vuoi solo avviare i container:  
 ```bash
 docker-compose up
