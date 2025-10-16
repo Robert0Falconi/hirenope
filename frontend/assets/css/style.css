@@ -312,6 +312,19 @@
 
 /* Fine bottoni */
 
+/* Inizio Spinner */
+.spinner-border {
+    --bs-spinner-width: 3.5rem;
+    --bs-spinner-height: 3.5rem;
+    --bs-spinner-vertical-align: -0.125em;
+    --bs-spinner-border-width: 0.5em;
+    --bs-spinner-animation-speed: 0.75s;
+    --bs-spinner-animation-name: spinner-border;
+    border: var(--bs-spinner-border-width) solid var(--hn-red-accent);
+    border-right-color: transparent;
+}
+/* Fine Spinner */
+
 /* Responsive normal screen */
 @media (max-width: 2000px) {
     .logo {

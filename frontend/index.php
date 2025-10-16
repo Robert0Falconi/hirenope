@@ -65,6 +65,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <script src="/assets/js/form.js" defer></script>
   <script src="/assets/js/filtri.js" defer></script>
 
+  <style>
+    /* Loader overlay styling (minimal, can be moved to your main stylesheet) */
+    #loader-overlay {
+      background: rgba(255, 255, 255, 0.7);
+      z-index: 2000;
+    }
+  </style>
+
 </head>
 
 <body>
@@ -81,6 +89,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </div>
     </div>
   </div>
+
+  <!-- Loader overlay (Bootstrap spinner) -->
+  <div id="loader-overlay" class="d-none position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" aria-hidden="true">
+    <div class="text-center">
+      <div class="spinner-border" role="status" aria-hidden="true">
+        <span class="h4 visually-hidden red-hn open-sans-bold px-5">Caricamento...</span>
+      </div>
+      <div class="h4 mt-2 red-hn open-sans-bold px-5">Sto prendendo i dati da <span class="red-hn-accent">Eurostat</span>...</div>
+    </div>
+  </div>
+
   <footer>
     <div class="bg-hn w-100 p-4">
       <p class="text-white text-center mb-0 text-mobile-small">©2025 | HireNope - Let’s check the unopportunity.</p>
@@ -98,6 +117,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       const form = document.querySelector('form[action="/get-unemployment-rate"]');
+      const loader = document.getElementById('loader-overlay');
+
       const mesiMap = {
         "Gennaio": 1,
         "Febbraio": 2,
@@ -128,9 +149,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         return isNaN(n) ? "" : (n < 10 ? "0" + n : "" + n);
       }
 
+      function setFormDisabled(state) {
+        if (!form) return;
+        form.querySelectorAll('input, button, select, textarea').forEach(el => {
+          el.disabled = state;
+        });
+      }
 
-      //
-      form.addEventListener("submit", async function(e) {
+      // Helper to show/hide loader
+      function showLoader() {
+        if (loader) {
+          loader.classList.remove('d-none');
+          loader.setAttribute('aria-hidden', 'false');
+        }
+      }
+      function hideLoader() {
+        if (loader) {
+          loader.classList.add('d-none');
+          loader.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      // === Fetch submit handler ===
+      form && form.addEventListener("submit", async function(e) {
         e.preventDefault();
 
         // Paesi
@@ -164,6 +205,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         };
 
         try {
+          // Mostra loader e disabilita il form
+          showLoader();
+          setFormDisabled(true);
+
           const url = "http://localhost:8001/unemployment-data";
           console.log("🌐 Chiamata fetch a:", url);
 
@@ -240,6 +285,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (err) {
           console.error("⚠️ Errore nella fetch:", err);
           alert("Errore nella richiesta: " + err.message);
+        } finally {
+          // Nascondi loader e riabilita il form indipendentemente dall'esito
+          hideLoader();
+          setFormDisabled(false);
         }
       });
       //
