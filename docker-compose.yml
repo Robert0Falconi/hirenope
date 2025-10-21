@@ -4,10 +4,9 @@ services:
   backend:
     build:
       context: ./backend
+    image: hirenope-backend
     container_name: backend
     command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
-    volumes:
-      - ./backend:/app
     ports:
       - "8001:8001"
     environment:
