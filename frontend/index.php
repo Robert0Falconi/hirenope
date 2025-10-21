@@ -11,7 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     "end_month" => $_POST["end_month"] ?? ""
   ];
 
-  $url = "http://localhost:8001/unemployment-data";
+  $url = "http://35.223.244.252:8001/unemployment-data";
 
   $options = [
     "http" => [
@@ -209,7 +209,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           showLoader();
           setFormDisabled(true);
 
-          const url = "http://localhost:8001/unemployment-data";
+          const url = "http://35.223.244.252:8001/unemployment-data";
           console.log("🌐 Chiamata fetch a:", url);
 
           const resp = await fetch(url, {
